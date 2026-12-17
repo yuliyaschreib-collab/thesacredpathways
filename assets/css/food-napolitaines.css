@@ -1,0 +1,42 @@
+/* Sweets collection: five compact desktop cards, responsive rows below. */
+body.food-subpage.sweets-illustrated-page main.sweets-main > .sweets-editorial-collection {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  gap: .8rem;
+}
+body.food-subpage.sweets-illustrated-page main.sweets-main > .sweets-editorial-collection > .sweets-editorial-card {
+  grid-column: auto;
+  grid-row: auto;
+  width: auto;
+  justify-self: stretch;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.food-subpage.sweets-illustrated-page main.sweets-main > .sweets-editorial-collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 421px) and (max-width: 700px) {
+  body.food-subpage.sweets-illustrated-page main.sweets-main > .sweets-editorial-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+}
+@media (max-width: 420px) {
+  body.food-subpage.sweets-illustrated-page main.sweets-main > .sweets-editorial-collection {
+    grid-template-columns: 1fr;
+    max-width: 310px;
+  }
+}
+
+/* Groups for shortbread, strawberry filling and pink icing on the recipe page. */
+.master-page .ingredient-list .ingredient-subheading {
+  padding: 11px 0 3px;
+  margin: 0;
+  font-size: 15px;
+  color: #184225;
+}
+.master-page .ingredient-list .ingredient-subheading::before { content: none; }
+.master-page .ingredient-list .ingredient-subheading:first-child { padding-top: 0; }
+.master-page .ingredient-list .ingredient-subheading strong { font-weight: 600; }
