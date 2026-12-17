@@ -1,0 +1,197 @@
+/* Self-contained guide: centered until a future recipe layout places it at the left. */
+body.food-subpage main.food-unified-main > .ekadashi-food-guide,
+.ekadashi-food-guide {
+  box-sizing: border-box;
+  width: min(100%, 58rem);
+  min-width: 0;
+  margin: 1.55rem auto 1.8rem;
+  color: #344637;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__intro {
+  margin: 0 0 1rem;
+  padding: 0 .35rem;
+  text-align: center;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__intro h2 {
+  margin: 0 0 .45rem;
+  color: #2d4934;
+  font: 500 clamp(1.75rem, 2.5vw, 2.25rem)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__intro p {
+  max-width: 47rem;
+  margin: 0 auto;
+  color: #61705f;
+  font: 400 .88rem/1.65 Mulish, Arial, sans-serif;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__table-wrap {
+  overflow: hidden;
+  border: 1px solid #d9dfd5;
+  border-radius: 14px;
+}
+
+.ekadashi-food-guide table {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.ekadashi-food-guide th,
+.ekadashi-food-guide td {
+  box-sizing: border-box;
+  width: 50%;
+  border: 0;
+  padding: .9rem 1.3rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ekadashi-food-guide th {
+  padding-top: 1.05rem;
+  padding-bottom: 1.05rem;
+  font: 500 clamp(1.3rem, 1.95vw, 1.65rem)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+
+.ekadashi-food-guide th:first-child {
+  background: #e7eee3;
+  color: #304b34;
+}
+
+.ekadashi-food-guide th:last-child {
+  background: #f2e5e2;
+  color: #6a4240;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__column-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__column-title svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ekadashi-food-guide td:first-child {
+  background: #f3f6f0;
+}
+
+.ekadashi-food-guide td:last-child {
+  background: #fcf5f2;
+}
+
+.ekadashi-food-guide th + th,
+.ekadashi-food-guide td + td {
+  border-left: 1px solid #dedfd7;
+}
+
+.ekadashi-food-guide tbody tr + tr td {
+  border-top: 1px solid #dfe5da;
+}
+
+.ekadashi-food-guide tbody tr + tr td:last-child {
+  border-top-color: #e8dcd6;
+}
+
+.ekadashi-food-guide td strong {
+  display: block;
+  margin: 0 0 .2rem;
+  font: 600 .9rem/1.45 Mulish, Arial, sans-serif;
+}
+
+.ekadashi-food-guide td:last-child strong {
+  color: #684a44;
+}
+
+.ekadashi-food-guide td p {
+  max-width: none;
+  margin: 0;
+  color: #4b594d;
+  font: 400 .875rem/1.6 Mulish, Arial, sans-serif;
+}
+
+.ekadashi-food-guide td:last-child p {
+  color: #665650;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__notes {
+  margin: .75rem .2rem 0;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__notes p {
+  max-width: none;
+  margin: .45rem 0 0;
+  color: #667062;
+  font: 400 .79rem/1.65 Mulish, Arial, sans-serif;
+}
+
+.ekadashi-food-guide .ekadashi-food-guide__notes strong {
+  color: #435640;
+  font-weight: 600;
+}
+
+/* This modifier can be used when recipes are added beside the guide. */
+.ekadashi-food-guide.ekadashi-food-guide--sidebar {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 600px) {
+  .ekadashi-food-guide th,
+  .ekadashi-food-guide td {
+    padding: .8rem .85rem;
+  }
+
+  .ekadashi-food-guide th {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .ekadashi-food-guide th,
+  .ekadashi-food-guide td {
+    padding: .75rem .6rem;
+  }
+
+  .ekadashi-food-guide th {
+    font-size: 1.2rem;
+  }
+
+  .ekadashi-food-guide .ekadashi-food-guide__column-title {
+    align-items: flex-start;
+    gap: .35rem;
+  }
+
+  .ekadashi-food-guide .ekadashi-food-guide__column-title svg {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+    margin-top: .05rem;
+  }
+
+  .ekadashi-food-guide td strong {
+    font-size: .875rem;
+  }
+
+  .ekadashi-food-guide td p {
+    line-height: 1.55;
+  }
+}

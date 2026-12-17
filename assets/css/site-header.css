@@ -1,0 +1,87 @@
+/* Shared navigation for the homepage and every visitor-facing page. */
+.site-header {
+  --header-gold:#f0d995; --header-link:#ead5a5;
+  position:relative; z-index:10; display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:nowrap; gap:30px;
+  min-height:76px; margin:0; padding:12px 5.1vw 11px;
+  border:0; border-bottom:1px solid #e8d18c26;
+  color:var(--header-gold); line-height:1.2;
+}
+.site-header,.site-header * { box-sizing:border-box; }
+body:not(.home) .site-header {
+  background:#164f4b url("../img/teal-mist.png") center top/cover no-repeat;
+}
+.site-header .site-header__brand {
+  position:relative; flex:0 0 auto; display:block; margin:0;
+  padding:0 0 9px; white-space:nowrap; text-decoration:none;
+  font:italic 400 clamp(29px,3.2vw,48px)/1 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:normal; text-transform:none; color:var(--header-gold);
+}
+.site-header__brand svg {
+  position:absolute; width:92%; height:18px; left:1%; bottom:-5px;
+  fill:none; stroke:var(--header-gold); stroke-width:1.2; opacity:.8;
+}
+.site-header__nav {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:5px clamp(19px,2.25vw,36px); margin:0; padding:0;
+}
+.site-header__nav .site-header__link,.site-header__nav summary {
+  position:relative; display:block; margin:0; padding:6px 0 10px;
+  font:400 clamp(18px,1.7vw,25px)/1.2 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:normal; text-transform:none; text-decoration:none;
+  color:var(--header-link); border:0; cursor:pointer; white-space:nowrap;
+}
+.site-header__nav .site-header__link::after,.site-header__nav summary::after {
+  content:""; position:absolute; bottom:0; left:0; width:100%; height:1px;
+  background:var(--header-gold); transform:scaleX(0); transition:transform .25s;
+}
+.site-header__nav .is-current::after,
+.site-header__nav .site-header__link:hover::after,
+.site-header__nav .site-header__link:focus-visible::after,
+.site-header__nav summary:hover::after,
+.site-header__nav summary:focus-visible::after { transform:scaleX(1); }
+.site-header__dropdown { position:relative; margin:0; padding:0; }
+.site-header__nav summary { list-style:none; }
+.site-header__nav summary::-webkit-details-marker { display:none; }
+.site-header__dropdown[open] summary { color:#fff0c8; }
+.site-header__menu {
+  position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  min-width:200px; margin:0; padding:12px 18px;
+  background:rgba(15,65,61,.98); border:1px solid #e8d18c3d;
+  border-radius:7px; box-shadow:0 14px 32px #092e2a33;
+}
+.site-header__menu a {
+  display:block; margin:0; padding:7px 0; border:0;
+  font:400 20px/1.2 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:normal; text-transform:none; text-decoration:none;
+  color:var(--header-link); white-space:nowrap;
+}
+.site-header__menu a:hover,.site-header__menu a[aria-current="page"] { color:#fff2c8; }
+.site-header__menu a[aria-current="page"] { text-decoration:underline; text-underline-offset:4px; }
+.site-header a:focus-visible,.site-header summary:focus-visible {
+  outline:1px solid var(--header-gold); outline-offset:5px;
+}
+@media(max-width:1050px) {
+  .site-header { flex-direction:column; gap:12px; padding:17px 5.1vw 12px; }
+  .site-header .site-header__brand { font-size:37px; }
+  .site-header__nav { gap:5px 24px; }
+  .site-header__nav .site-header__link,.site-header__nav summary { font-size:19px; }
+}
+@media(max-width:700px) {
+  .site-header { gap:10px; padding:17px 14px 10px; }
+  .site-header .site-header__brand { font-size:34px; }
+  .site-header__brand svg { height:12px; bottom:-2px; }
+  .site-header__nav { gap:3px 18px; }
+  .site-header__nav .site-header__link,.site-header__nav summary { font-size:17px; padding-bottom:6px; }
+  .site-header__menu { min-width:175px; }
+  .site-header__menu a { font-size:18px; }
+  .site-header__dropdown--offerings .site-header__menu { left:auto; right:0; transform:none; }
+}
+@media(max-height:720px) and (min-width:701px) {
+  .site-header { min-height:68px; padding-top:10px; padding-bottom:10px; }
+  .site-header .site-header__brand { font-size:35px; }
+  .site-header__nav .site-header__link,.site-header__nav summary { font-size:20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header__nav .site-header__link::after,.site-header__nav summary::after { transition:none; }
+}

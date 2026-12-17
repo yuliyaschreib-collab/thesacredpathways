@@ -1,0 +1,148 @@
+/* Food pathway layout system — the single alignment authority for editorial pages.
+   Keep artwork and content in the same centered column.
+   Both Sweets and the remaining Food categories share these geometry rules. */
+:root{--food-layout-width:1290px;--food-layout-gutter:clamp(1.15rem,3vw,2.7rem)}
+body.food-subpage main.sweets-main,
+body.food-subpage main.food-unified-main{
+  box-sizing:border-box;
+  width:100%;
+  max-width:var(--food-layout-width);
+  margin:0 auto;
+  padding:1.4rem var(--food-layout-gutter) 3.25rem;
+}
+body.food-subpage main.sweets-main > .sweets-editorial-breadcrumb,
+body.food-subpage main.food-unified-main > .food-unified-breadcrumb,
+body.food-subpage main.sweets-main > .sweets-editorial-hero,
+body.food-subpage main.food-unified-main > .food-unified-hero,
+body.food-subpage main.sweets-main > .sweets-editorial-collection,
+body.food-subpage main.food-unified-main > .food-unified-content,
+body.food-subpage main.food-unified-main > .annapurna-story-page,
+body.food-subpage main.sweets-main > .sweets-editorial-prasad,
+body.food-subpage main.sweets-main > .food-collection-notes,
+body.food-subpage main.food-unified-main > .food-collection-notes,
+body.food-subpage main.food-unified-main > .food-unified-footer-diet,
+body.food-subpage main.sweets-main > .food-related,
+body.food-subpage main.food-unified-main > .food-related{
+ box-sizing:border-box;
+ margin-left:0;
+ margin-right:0;
+}
+body.food-subpage main.sweets-main > .sweets-editorial-breadcrumb,
+body.food-subpage main.food-unified-main > .food-unified-breadcrumb,
+body.food-subpage main.sweets-main > .sweets-editorial-hero,
+body.food-subpage main.food-unified-main > .food-unified-hero,
+body.food-subpage main.sweets-main > .sweets-editorial-collection,
+body.food-subpage main.food-unified-main > .food-unified-content,
+body.food-subpage main.sweets-main > .sweets-editorial-prasad,
+body.food-subpage main.sweets-main > .food-collection-notes,
+body.food-subpage main.food-unified-main > .food-collection-notes,
+body.food-subpage main.food-unified-main > .food-unified-footer-diet,
+body.food-subpage main.sweets-main > .food-related,
+body.food-subpage main.food-unified-main > .food-related{
+ width:100%;max-width:none;
+}
+/* Same image/text grid and title baseline on all category pages. */
+body.food-subpage .sweets-editorial-hero,
+body.food-subpage .food-unified-hero{
+ display:grid;
+ grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);
+ gap:clamp(1.6rem,4.4vw,4.25rem);
+ align-items:start;
+}
+body.food-subpage .sweets-editorial-portrait,
+body.food-subpage .food-unified-portrait{
+ margin:0;
+ width:100%;
+ min-width:0;
+ height:310px;
+ max-height:310px;
+}
+body.food-subpage .sweets-editorial-portrait img,
+body.food-subpage .food-unified-portrait img{
+ display:block;width:100%;height:100%;object-fit:cover;
+ object-position:center 38%;border-radius:15px;
+}
+body.food-subpage .sweets-editorial-headline,
+body.food-subpage .food-unified-headline{min-width:0;padding-top:0}
+body.food-subpage .sweets-editorial-headline h1,
+body.food-subpage .food-unified-headline h1{margin-top:0}
+/* Articles begin on the same left baseline as artwork and collection cards. */
+body.food-subpage main.food-unified-main > .food-unified-content{
+ margin-top:2.1rem;
+ margin-bottom:2.7rem;
+ padding:0;
+}
+body.food-subpage main.food-unified-main > .annapurna-story-page{
+ width:min(100%,785px);
+ max-width:785px;
+ margin-top:2rem;
+ margin-bottom:2rem;
+}
+/* Prasad, editorial notes and related links now span the same layout column. */
+body.food-subpage main.sweets-main > .sweets-editorial-prasad{
+ margin-top:2.2rem;
+ margin-bottom:1rem;
+}
+body.food-subpage main.sweets-main > .food-collection-notes,
+body.food-subpage main.food-unified-main > .food-collection-notes{
+ margin-top:1.2rem;
+ margin-bottom:1.55rem;
+ padding:0 1rem;
+ text-align:center;
+}
+body.food-subpage main .food-collection-notes p{
+ margin:.32rem auto;
+ max-width:none;
+ width:100%;
+ text-align:center;
+ font:400 .79rem/1.65 Mulish,sans-serif;
+ color:#747a70;
+}
+body.food-subpage main.food-unified-main > .food-unified-footer-diet{
+ padding:1.15rem 0;
+ margin-top:2.75rem;
+ margin-bottom:1.5rem;
+}
+body.food-subpage main.sweets-main > .food-related,
+body.food-subpage main.food-unified-main > .food-related{
+ margin-top:1.8rem;
+ margin-bottom:0;
+ padding:1.5rem .35rem 0;
+ border-top:1px solid #d7cbb7;
+ display:flex;
+ flex-wrap:wrap;
+ gap:.85rem 1.5rem;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+body.food-subpage > footer.footer{
+ box-sizing:border-box;
+ width:100%;max-width:var(--food-layout-width);
+ padding:0 var(--food-layout-gutter) 3.5rem;
+ margin:0 auto;
+ text-align:center;
+}
+/* Align mobile content to the same inset at every level; prevent width overflow. */
+@media(max-width:700px){
+ :root{--food-layout-gutter:1rem}
+ body.food-subpage main.sweets-main,
+ body.food-subpage main.food-unified-main{padding:1rem var(--food-layout-gutter) 3rem}
+ body.food-subpage .sweets-editorial-hero,
+ body.food-subpage .food-unified-hero{display:block}
+ body.food-subpage .sweets-editorial-portrait,
+ body.food-subpage .food-unified-portrait{
+   width:100%;height:250px;max-height:none;margin:0 0 1.5rem;
+ }
+ body.food-subpage .sweets-editorial-headline h1,
+ body.food-subpage .food-unified-headline h1{
+   font-size:clamp(2.5rem,9.3vw,3.4rem);
+   overflow-wrap:normal;
+   text-align:center;
+ }
+ body.food-subpage main.food-unified-main > .food-unified-content{margin-top:1.5rem}
+ body.food-subpage main.sweets-main > .food-collection-notes,
+ body.food-subpage main.food-unified-main > .food-collection-notes{padding:0 .25rem}
+ body.food-subpage main.sweets-main > .food-related,
+ body.food-subpage main.food-unified-main > .food-related{gap:.8rem 1rem;padding:1.2rem .2rem 0}
+}

@@ -1,0 +1,28 @@
+{
+  "_README": "This file feeds the small 'Latest' list at the foot of the interior pages. To add an item, copy one block inside 'items' and edit the three fields. Keep it to a handful of recent things.",
+  "_fields": {
+    "title": "What the item is called (shown as a link).",
+    "url": "Where it links to. Start site links with a slash, e.g. /pathways/spirituality.html , or paste a full https:// address for an outside link.",
+    "date": "A short human date, e.g. 'June 2026'. Shown in small gray type."
+  },
+  "_note": "This is plain data — no website knowledge needed. Save the file and the change appears. Newest item first.",
+  "_nextGathering": "Shown as a single line at the bottom of the home page. Fill in the next event; leave title/date/place blank (or remove the block) to hide the line.",
+  "nextGathering": {
+    "title": "",
+    "date": "",
+    "place": "",
+    "url": "/pages/events-in-person.html"
+  },
+  "items": [
+    {
+      "title": "New Women's Circle dates announced",
+      "url": "/pages/events-in-person.html",
+      "date": "June 2026"
+    },
+    {
+      "title": "Reflections from the Camino",
+      "url": "/pathways/pilgrimages.html",
+      "date": "May 2026"
+    }
+  ]
+}

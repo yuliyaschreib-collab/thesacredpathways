@@ -1,0 +1,276 @@
+/* Food editorial revision — restrained neutral ivory; preserve existing imagery and footer. */
+body.food-page,
+body.food-subpage,
+body.recipe-detail{
+  background:#f9faf7;
+  color:#304434;
+}
+/* Tone down the gold/yellow cast of illustrations without changing their subject or layout. */
+body.food-page .food-artwork__image,
+body.food-subpage .sweets-editorial-portrait img,
+body.food-subpage .food-unified-portrait img,
+body.food-subpage .sweets-editorial-card img{
+  filter:saturate(.84) contrast(.985);
+}
+body.food-subpage .sweets-editorial-prasad,
+body.food-subpage .food-prasad-top .sweets-editorial-prasad{
+  background:#f8f9f5;
+  border-color:#d9ded4;
+}
+body.food-subpage .sweets-editorial-card{
+  background:#fdfdfa;
+  border-color:#e2e6dc;
+}
+body.food-subpage .anna-verse{
+  background:#f0f2ec;
+}
+body.food-subpage .food-unified-body-section,
+body.food-subpage .food-cookbooks{
+  border-color:#e1e6de;
+}
+/* The decorative lotus and twin divider bars under headings were not desired. */
+body.food-subpage .food-unified-lotus,
+body.food-subpage .sweets-editorial-lotus{
+  display:none!important;
+}
+body.food-subpage .food-unified-headline p,
+body.food-subpage .sweets-editorial-headline p{
+  margin-top:.65rem;
+}
+/* One three-column section, not three pages or stacked full-width sections. */
+body.food-subpage main.food-unified-main > .food-wisdom-three-columns{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.15rem,2vw,2.2rem);
+  align-items:start;
+  width:100%;
+  max-width:none;
+  margin-top:1.7rem;
+  margin-bottom:1.7rem;
+}
+body.food-subpage .food-wisdom-three-columns > .food-unified-body-section,
+body.food-subpage .food-wisdom-three-columns > .food-cookbooks{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+  padding:.75rem 0;
+  border-top:1px solid #d9dfd6;
+  border-bottom:0;
+  display:block;
+  background:transparent;
+}
+body.food-subpage .food-wisdom-three-columns > .food-unified-body-section + .food-unified-body-section,
+body.food-subpage .food-wisdom-three-columns > .food-cookbooks{
+  padding-left:clamp(0px,.6vw,12px);
+}
+body.food-subpage .food-wisdom-three-columns .food-cookbooks__mark{display:none}
+body.food-subpage .food-wisdom-three-columns .food-cookbooks__eyebrow{display:none}
+body.food-subpage .food-wisdom-three-columns h2{
+  font:500 clamp(1.5rem,2.25vw,2.1rem)/1.15 'Cormorant Garamond',Georgia,serif;
+  margin:0 0 .65rem;
+  color:#2b4732;
+}
+body.food-subpage .food-wisdom-three-columns p{
+  font:400 .94rem/1.75 Mulish,Arial,sans-serif;
+  margin:0;
+  max-width:none;
+  color:#4b584c;
+}
+/* Four compact previews, with full original stories expandable on this same page. */
+body.food-subpage .anna-four-part .anna-story-columns{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:1.2rem clamp(1rem,2.2vw,2.5rem);
+}
+body.food-subpage .anna-four-part .anna-story-column{display:contents;}
+body.food-subpage .anna-four-part .anna-section{
+  box-sizing:border-box;
+  min-width:0;
+  width:100%;
+  margin:0!important;
+  padding:.85rem 0 1rem!important;
+  border-top:1px solid #d9dfd6!important;
+  border-bottom:0!important;
+}
+body.food-subpage .anna-four-part .anna-section[aria-labelledby="who-is-annapurna"]{grid-column:1;grid-row:1}
+body.food-subpage .anna-four-part .anna-section[aria-labelledby="shiva-and-parvati"]{grid-column:2;grid-row:1}
+body.food-subpage .anna-four-part .anna-section[aria-labelledby="a-prayer-before-cooking"]{grid-column:1;grid-row:2}
+body.food-subpage .anna-four-part .anna-section[aria-labelledby="at-my-table"]{grid-column:2;grid-row:2}
+body.food-subpage .anna-four-part .anna-section > p{margin:.55rem 0 .75rem}
+body.food-subpage .anna-four-part .anna-read-more{max-width:none;margin:.4rem 0}
+body.food-subpage .anna-four-part .anna-read-more > summary{
+  cursor:pointer;
+  display:table;
+  list-style:none;
+  padding:.3rem .05rem;
+  color:#365c40;
+  font:600 .82rem/1.5 Mulish,sans-serif;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+body.food-subpage .anna-four-part .anna-read-more > summary::-webkit-details-marker{display:none}
+body.food-subpage .anna-four-part .anna-read-more > summary:hover{color:#21432d}
+body.food-subpage .anna-four-part .anna-read-more > summary:focus-visible{outline:2px solid #56815f;outline-offset:3px}
+body.food-subpage .anna-four-part .anna-read-more[open]{
+  margin-top:.75rem;
+}
+body.food-subpage .anna-four-part .anna-read-more[open] > summary{
+  margin-bottom:.65rem;
+}
+body.food-subpage .anna-four-part .anna-reading{
+  border-top:1px solid #d9dfd6;
+}
+@media(max-width:840px){
+  body.food-subpage main.food-unified-main > .food-wisdom-three-columns{grid-template-columns:1fr;gap:.5rem}
+  body.food-subpage .food-wisdom-three-columns > .food-unified-body-section + .food-unified-body-section,
+  body.food-subpage .food-wisdom-three-columns > .food-cookbooks{padding-left:0}
+  body.food-subpage .anna-four-part .anna-story-columns{grid-template-columns:1fr;gap:.65rem}
+  body.food-subpage .anna-four-part .anna-section{grid-column:1!important;grid-row:auto!important}
+}
+body.recipe-detail .recipe-photo img,
+body.recipe-detail .recipe-visual img,
+body.recipe-detail .hero img,
+body.recipe-detail .master-hero img{
+  filter:saturate(.86) contrast(.99);
+}
+
+/* Only the approved Sweets recipe cards are smaller; Annapurna's portrait stays. */
+@media(min-width:1121px){
+  body.food-subpage .sweets-editorial-collection{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    max-width:1280px;
+    width:100%;
+    margin-inline:auto;
+    gap:.8rem;
+  }
+  /* Center the four existing recipes within six available positions. */
+  body.food-subpage .sweets-editorial-collection:not(:has(> :nth-child(5))) > .sweets-editorial-card:first-child{
+    grid-column:2;
+  }
+  body.food-subpage .sweets-editorial-collection > .sweets-editorial-card:nth-child(4){
+    grid-column:auto;
+  }
+}
+@media(min-width:701px) and (max-width:1120px){
+  body.food-subpage .sweets-editorial-collection{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.75rem;
+  }
+  body.food-subpage .sweets-editorial-collection > .sweets-editorial-card:nth-child(4){grid-column:auto}
+}
+body.food-subpage .sweets-editorial-card{
+  padding:.45rem .5rem .65rem;
+  border-radius:12px;
+}
+body.food-subpage .sweets-editorial-card img{
+  height:125px;
+  border-radius:9px;
+}
+body.food-subpage .sweets-editorial-card-title{
+  font-size:clamp(1.2rem,1.8vw,1.55rem);
+  margin:.45rem 0 .1rem;
+}
+body.food-subpage .sweets-editorial-card-subtitle{font-size:.93rem}
+body.food-subpage .sweets-editorial-card-action{margin-top:auto;padding-top:.25rem}
+@media(max-width:700px){
+  body.food-subpage .sweets-editorial-collection{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.75rem;
+  }
+  body.food-subpage .sweets-editorial-card img{height:116px}
+  body.food-subpage .sweets-editorial-card-title{font-size:1.35rem}
+}
+@media(max-width:420px){
+  body.food-subpage .sweets-editorial-collection{grid-template-columns:1fr;max-width:310px;margin-inline:auto}
+  body.food-subpage .sweets-editorial-card img{height:165px}
+}
+
+
+/* The landing illustration follows the same content column as the Food collections. */
+body.food-page {
+  margin: 0;
+  padding: 0;
+}
+body.food-page main#main-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--food-layout-width);
+  margin: 0 auto;
+  padding: 1.05rem var(--food-layout-gutter) 1.15rem;
+}
+body.food-page .food-artwork {
+  isolation: isolate;
+  width: 100%;
+  /* Fit the full illustration on laptops while keeping its lettering legible on shallow screens. */
+  max-width: max(60rem, calc((100svh - 7.25rem) * 1595 / 911));
+  margin: 0 auto;
+}
+body.food-page .food-artwork__frame {
+  position: relative;
+}
+body.food-page .food-artwork__image {
+  filter: none;
+}
+body.food-page .food-search-bar--landing {
+  position: absolute;
+  z-index: 6;
+  top: 31.5%;
+  right: 3.2%;
+  width: clamp(9.5rem, 22%, 14.5rem);
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+body.food-page .food-search-bar--landing .food-search {
+  width: 100%;
+  max-width: none;
+}
+body.food-page .food-search-bar--landing .food-search__row {
+  background: rgba(255, 253, 249, .92);
+  border-color: rgba(170, 158, 132, .55);
+}
+body.food-page .food-landing-bottom {
+  display: none;
+}
+
+/* Sweets only: align dietary introduction with the left edge of its heading. */
+body.sweets-illustrated-page .sweets-editorial-headline > p {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left;
+}
+
+/* Sweets prasad: use the available full-width row on desktops. */
+@media(min-width:1100px) {
+  body.sweets-illustrated-page .food-prasad-top .sweets-editorial-prasad {
+    justify-content:center;
+    padding:.7rem 1.1rem;
+    gap:.85rem;
+  }
+  body.sweets-illustrated-page .food-prasad-top .sweets-editorial-prasad p {
+    width:auto;
+    max-width:none;
+    min-width:0;
+    flex:0 1 auto;
+    white-space:nowrap;
+    font-size:clamp(.77rem,.89vw,.92rem);
+    line-height:1.45;
+  }
+  body.sweets-illustrated-page .food-prasad-top .sweets-prasad-mark {
+    width:32px;
+    height:32px;
+    flex:0 0 32px;
+  }
+}
+@media(max-width:1099px) {
+  body.sweets-illustrated-page .food-prasad-top .sweets-editorial-prasad p {
+    max-width:none;
+    white-space:normal;
+  }
+}

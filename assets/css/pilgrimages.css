@@ -1,0 +1,340 @@
+/* The two landings share the paper, heading, portrait, chapter and link styles in food-landing.css. */
+body.pilgrimage-page {
+  --pil-ink: var(--cookbook-ink);
+  --pil-green: var(--cookbook-ink);
+  --pil-bronze: #795a27;
+  --pil-rule: var(--cookbook-rule);
+  --pil-serif: var(--cookbook-serif);
+}
+.pilgrimage { width: 100%; --pil-gap: clamp(.8rem, 1.5vw, 1.4rem); }
+.pilgrimage a { text-underline-offset: .16em; }
+.pilgrimage :where(a, summary):focus-visible { outline: 2px solid #456e52; outline-offset: 3px; }
+.pilgrimage :where(section, article, a)[id] { scroll-margin-block-start: .9rem; }
+.pilgrimage [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+.pil-opening h1 span {
+  display: block; margin: 0 0 .45rem;
+  color: #655b47; font: 600 clamp(.77rem, 1.05cqw, .9rem)/1.3 Mulish, Arial, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.pil-opening p { max-width: 64ch; text-wrap: pretty; }
+.pil-river {
+  display: block; justify-self: end; width: 100%; height: clamp(6rem, 11cqw, 10rem);
+  object-fit: cover; object-position: 68% 45%;
+  mask-image: radial-gradient(ellipse 67% 72% at 54% 50%, #000 40%, #000d 61%, #0007 79%, transparent),
+              linear-gradient(90deg, transparent, #000 20% 87%, transparent),
+              linear-gradient(180deg, transparent, #000 14% 68%, transparent);
+  mask-composite: intersect;
+}
+
+.pil-index {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: stretch;
+  --column-gutter: clamp(.8rem, 1.6cqw, 1.5rem);
+}
+.pil-index .pil-wing { min-width: 0; align-content: center; padding-inline: 0; }
+.pil-wing:first-child { padding-inline-end: var(--column-gutter); }
+.pil-wing:last-child { padding-inline-start: var(--column-gutter); }
+.pil-wing .cookbook-chapter {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.05fr); gap: 5%;
+  min-height: clamp(6rem, 11.7cqw, 10.5rem); padding-block: clamp(.65rem, 1.05cqw, 1rem);
+  font-size: clamp(1.58rem, 2.72cqw, 2.5rem); text-wrap: balance;
+}
+.pil-wing .cookbook-chapter img {
+  width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover;
+  border-radius: .38rem;
+  mask-image: linear-gradient(to right, transparent, #000 9% 91%, transparent),
+              linear-gradient(to bottom, transparent, #000 11% 87%, transparent);
+  mask-composite: intersect;
+}
+.pil-wing .cookbook-chapter :is(.pil-printed-map, .pil-book-cover) {
+  aspect-ratio: 1.05; object-fit: contain; object-position: 60% center;
+  border-radius: 0; mask-image: none;
+}
+.pil-printed-map { mix-blend-mode: multiply; }
+.pil-story { min-width: 0; }
+.pil-story-entry {
+  display: block; height: 100%; padding: 0 var(--column-gutter);
+  border-inline: 1px solid var(--cookbook-rule); color: inherit; text-decoration: none;
+}
+.pil-story-entry:focus-visible { outline: 2px solid #456e52; outline-offset: 3px; }
+.pil-story-entry .cookbook-portrait {
+  width: 100%; object-position: 42% 30%;
+  mask-image: linear-gradient(to right, transparent, #000 8% 90%, transparent),
+              linear-gradient(to bottom, transparent, #000 8% 79%, transparent),
+              radial-gradient(ellipse 77% 90% at 48% 44%, #000 53%, #000e 70%, #0006 90%, transparent);
+  mask-composite: intersect;
+}
+.pil-story-entry h2 { text-wrap: balance; }
+.pil-story-intro {
+  margin: .65em 0 0 .15rem; padding-inline-start: clamp(.7rem, 1.1cqw, 1.15rem);
+  border-inline-start: 2px solid #b9a46d;
+  font: italic 500 clamp(1.12rem, 1.78cqw, 1.6rem)/1.26 var(--cookbook-serif);
+}
+.pil-story-entry .cookbook-story-link { margin-top: .55em; font-size: clamp(1.45rem, 2.32cqw, 2.1rem); }
+.pil-story-entry:hover .cookbook-story-link { color: #456e52; }
+
+.pil-layout {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items: start; gap: var(--pil-gap); width: 100%;
+  margin-top: clamp(1.6rem, 3.3cqw, 3.1rem); border-top: 1px solid var(--pil-rule);
+}
+.pil-panel { border-top: 1px solid var(--pil-rule); }
+
+.pil-symbol {
+  display: inline-block; flex: none; width: 3.3rem; aspect-ratio: 88 / 60;
+  background: url("../img/pilgrimages/symbols.webp") no-repeat;
+  background-size: 800% 100%;
+  background-position: calc(var(--symbol, 0) * 100% / 7) center;
+}
+.sym-lotus { --symbol: 0; }
+.sym-temple { --symbol: 1; }
+.sym-map { --symbol: 2; }
+.sym-veena { --symbol: 3; }
+.sym-books { --symbol: 4; }
+.sym-book { --symbol: 5; }
+.sym-feather { --symbol: 6; }
+.sym-sprig { --symbol: 7; }
+.pil-journeys { padding: clamp(1rem, 1.65vw, 1.55rem); }
+.pil-layout h2 { font: italic 500 clamp(1.9rem, 2.95vw, 2.8rem)/1.04 var(--pil-serif); color: var(--pil-green); letter-spacing: -.027em; }
+.pil-section-intro { display: flex; gap: clamp(.6rem, 1.1vw, 1rem); align-items: start; margin-bottom: 1rem; }
+.pil-section-intro .pil-symbol { width: clamp(2.75rem, 4.3vw, 4.1rem); margin-top: .12rem; }
+.pil-section-intro p { max-width: 46rem; margin-top: .28rem; font: italic 500 clamp(1.06rem, 1.43vw, 1.32rem)/1.22 var(--pil-serif); text-wrap: pretty; }
+.pil-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.45rem, .75vw, .72rem); }
+.pil-card {
+  display: block; min-width: 0; border: 1px solid #d7c7ac; border-radius: .65rem;
+  padding: .28rem; color: var(--pil-ink); background: #fffaf38f; text-decoration: none;
+}
+.pil-card img { width: 100%; aspect-ratio: 40 / 23; height: auto; object-fit: cover; border-radius: .42rem; }
+.pil-card-label { position: relative; display: block; padding: .45rem 1.1rem .42rem .34rem; }
+.pil-card-label strong, .pil-other-roads strong { display: block; font: italic 600 clamp(1.23rem, 1.8vw, 1.65rem)/1.05 var(--pil-serif); }
+.pil-card-label small { display: block; color: #534a37; margin-top: .21rem; font: 500 clamp(.91rem, 1.08vw, 1.04rem)/1.15 var(--pil-serif); }
+.pil-card-label::after, .pil-other-roads a::after, .pil-resources a::after {
+  content: "→"; position: absolute; right: .12rem; top: 50%; transform: translateY(-50%); color: var(--pil-bronze);
+  font: 400 1.12rem/1 Georgia, serif;
+}
+.pil-other-roads { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.15rem; margin-top: .76rem; }
+.pil-other-roads a { position: relative; min-height: 2.9rem; padding: .5rem 1.3rem .05rem .2rem; border-top: 1px solid var(--pil-rule); text-decoration: none; }
+.pil-other-roads strong { font-size: clamp(1.18rem, 1.48vw, 1.4rem); }
+.pil-other-roads small { color: #655a45; font: 400 .77rem/1.45 var(--font-body); }
+
+/* A fragment opens its original journal entry, including on a shared link or with JavaScript off. */
+.pil-account { display: none; margin-top: 1.25rem; padding: 1.1rem 0 .1rem; border-top: 1px solid #bca780; }
+.pil-account:target { display: block; }
+.pil-account h3 { font: italic 600 clamp(1.9rem, 2.6vw, 2.55rem)/1.1 var(--pil-serif); color: var(--pil-green); }
+.pil-dates { color: #695737; font: 500 .86rem/1.4 var(--font-body); margin: .28rem 0 .65rem; }
+.pil-prose { max-width: 69ch; font: 400 clamp(1rem, 1.13vw, 1.08rem)/1.57 var(--font-body); }
+.pil-prose p + p { margin-top: .6rem; }
+.pil-prose a { color: #3e5033; }
+.pil-return { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; font: 600 1.08rem/1.2 var(--pil-serif); }
+
+.pil-subtitle { margin-top: .10rem; font: italic 500 clamp(1.2rem, 1.59vw, 1.45rem)/1.1 var(--pil-serif); }
+
+.pil-resources { padding: .85rem clamp(.88rem, 1.3vw, 1.25rem) .5rem; }
+.pil-resources h2 { display: flex; align-items: center; gap: .5rem; color: #563d29; font-size: clamp(1.55rem, 2.08vw, 1.95rem); }
+.pil-resources h2 .pil-symbol { width: 2.45rem; }
+.pil-resources ul { margin-top: .48rem; }
+.pil-resources li + li { border-top: 1px solid var(--pil-rule); }
+.pil-resources a { position: relative; display: flex; align-items: center; gap: .72rem; min-height: 3.18rem; padding: .45rem 1.5rem .45rem .12rem; text-decoration: none; }
+.pil-resources a .pil-symbol { width: 2.55rem; }
+.pil-resources strong { display: block; font: 600 clamp(1.11rem, 1.55vw, 1.42rem)/1.1 var(--pil-serif); }
+.pil-resources small { display: block; margin-top: .12rem; color: #66583d; font: 400 .77rem/1.35 var(--font-body); }
+
+.pil-walk {
+  grid-column: 1 / -1; display: grid;
+  grid-template: "intro prayer" auto "practice prayer" auto "sources sources" auto / minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: .8rem clamp(1.5rem, 3.2vw, 3.3rem);
+  padding: clamp(.6rem, 1.1vw, 1.1rem) clamp(.2rem, 1.6vw, 1.5rem) clamp(.8rem, 1.2vw, 1.2rem);
+  color: #354035; font: 400 1rem/1.65 var(--font-body);
+}
+.pil-walk-intro { grid-area: intro; }
+.pil-walk .pil-subtitle { margin: .22rem 0 .7rem; color: #695a40; }
+.pil-walk-intro > p:last-child, .pil-walk-practice, .pil-walk-prayer > p { max-width: 70ch; }
+.pil-walk-prayer { grid-area: prayer; min-width: 0; align-self: start; }
+.pil-walk-practice { grid-area: practice; margin: 0; }
+.pil-walk-sources { grid-area: sources; }
+.pil-walk a { color: var(--pil-green); }
+
+.pilgrimage-page .footer { max-width: 91rem; margin: 0 auto; padding: .8rem 1rem 1.6rem; border-top: 1px solid var(--pil-rule); }
+.pilgrimage-page .footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .12rem 1.2rem; }
+.pilgrimage-page .footer__links a { color: #534b38; opacity: 1; white-space: nowrap; letter-spacing: .04em; padding: .32rem 0; }
+.pilgrimage-page .footer__links a:hover { text-decoration: underline; }
+.pilgrimage-page .footer__links a:focus-visible { outline: 2px solid #53643e; outline-offset: 2px; }
+.pilgrimage-page .footer__links .sep { display: none; }
+.pilgrimage-page .footer__note { margin-top: .55rem; color: #655a45; }
+
+
+.pil-card:hover strong, .pil-other-roads a:hover strong, .pil-resources a:hover strong {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em;
+}
+
+@media (max-width: 1000px) {
+  .pil-layout { grid-template-columns: minmax(0, 1fr); }
+  .pil-section-intro .pil-symbol { width: 2.6rem; }
+  .pil-card-label { padding-inline-start: .14rem; }
+}
+@media (max-width: 800px) {
+  .pil-index { grid-template-columns: minmax(0,1fr); }
+  .pil-index .pil-wing { padding: 0; }
+  .pil-wing .cookbook-chapter {
+    grid-template-columns: clamp(5.2rem, 24cqw, 10rem) minmax(0,1fr);
+    min-height: 0; gap: 4%; padding-block: .48rem; font-size: clamp(1.6rem, 4.8cqw, 2.5rem);
+  }
+  .pil-wing .cookbook-chapter img { aspect-ratio: 1.6; }
+  .pil-story-entry {
+    display: grid; padding: 1.1rem 0; margin-block: .18rem; height: auto;
+    border: 0; border-block: 1px solid var(--cookbook-rule);
+  }
+  .pil-story-intro { grid-area: prayer; margin: .52rem 0 0; padding-inline-start: .7rem; font-size: clamp(1.1rem, 3cqw, 1.4rem); }
+  .pil-story-entry .cookbook-story-link { margin-top: .55rem; font-size: 1.4rem; }
+}
+@media (max-width: 790px) {
+  .pil-walk { grid-template: "intro" auto "prayer" auto "practice" auto "sources" auto / minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  .pil-section-intro { margin-bottom: .8rem; }
+  .pil-card-label strong { font-size: 1.23rem; }
+}
+@media (max-width: 520px) {
+  .pil-opening { grid-template-columns: minmax(0,1fr) minmax(4.5rem, 24%); align-items: center; gap: .45rem .6rem; }
+  .pil-opening > div { display: contents; }
+  .pil-opening h1 { grid-area: 1 / 1; text-wrap: balance; }
+  .pil-opening h1 span { margin-bottom: .3rem; }
+  .pil-opening p { grid-area: 2 / 1 / 3 / -1; margin: 0; }
+  .pil-river { grid-area: 1 / 2; height: clamp(4.4rem, 22cqw, 6rem); }
+}
+@media (max-width: 480px) {
+  .pil-cards { grid-template-columns: 1fr; gap: 0; }
+  .pil-card { display: grid; grid-template-columns: minmax(4.85rem, 29%) minmax(0,1fr); align-items: center; gap: .7rem; padding: .42rem 0; border: 0; border-radius: 0; background: transparent; }
+  .pil-card + .pil-card { border-top: 1px solid var(--pil-rule); }
+  .pil-card-label { padding: .2rem 1.08rem .2rem 0; }
+  .pil-card-label strong { font-size: 1.37rem; }
+  .pil-other-roads { gap: 0; grid-template-columns: 1fr; margin-top: .1rem; }
+  .pil-other-roads strong { font-size: 1.26rem; }
+  .pil-section-intro .pil-symbol { width: 2rem; }
+  .pil-section-intro { gap: .45rem; }
+}
+
+@media print {
+  .pil-account { display: block; }
+  .pil-return, .pilgrimage-page .site-header, .pilgrimage-page .footer { display: none; }
+  .pil-layout { display: block; }
+  .pil-panel { margin-bottom: 1rem; }
+  .pil-account, .pil-story, .pil-resources { break-inside: avoid; }
+}
+
+/* The overview and the story have shareable addresses within the same page. */
+@supports selector(article:has(:target)) {
+  .narada-reader:not(:target):not(:has(:target)) { display: none; }
+  .pilgrimage:has(> .narada-reader:target, > .narada-reader :target) > .pil-overview { display: none; }
+}
+
+.narada-reader {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 2.25rem) 1.65rem;
+}
+.pilgrimage .narada-reader { scroll-margin-block-start: 11rem; }
+.narada-crumb {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem;
+  margin-bottom: 1rem; color: #655b49; font: 500 .82rem/1.4 var(--font-body);
+}
+.narada-reader a { color: var(--pil-green); }
+.narada-crumb a { padding: .3rem 0; }
+.narada-front {
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.45fr);
+  align-items: center; gap: clamp(1.4rem, 3.6vw, 3.2rem);
+}
+.narada-front img {
+  width: 100%; height: auto; max-height: 17rem; aspect-ratio: 1.72;
+  object-fit: cover; object-position: center top; border-radius: .8rem;
+}
+.narada-front h1 {
+  margin: 0; color: var(--pil-green);
+  font: italic 500 clamp(2.05rem, 3.2vw, 2.85rem)/1.08 var(--pil-serif);
+  letter-spacing: -.025em; text-wrap: balance;
+}
+.narada-front p { max-width: 65ch; margin: .65rem 0 0; color: #41483b; font: 400 1.04rem/1.65 var(--font-body); }
+.narada-chapters {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem; margin: 1.35rem 0 .25rem;
+}
+.narada-chapters a {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.85rem; padding: .45rem .35rem;
+  border-top: 1px solid var(--pil-rule); text-decoration: none;
+  font: 600 .83rem/1.35 var(--font-body);
+}
+.narada-chapters a:hover { text-decoration: underline; }
+.narada-chapters a > span { color: var(--pil-bronze); font: italic 500 1.12rem/1 var(--pil-serif); }
+.narada-chapter {
+  display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.45fr);
+  align-items: start; gap: clamp(1.5rem, 4vw, 3.35rem); border-top: 1px solid var(--pil-rule);
+  padding: clamp(1.25rem, 2.8vw, 2rem) 0;
+}
+.pilgrimage .narada-chapter h2 {
+  margin: 0; color: var(--pil-green);
+  font: italic 500 clamp(1.85rem, 2.65vw, 2.35rem)/1.11 var(--pil-serif);
+  letter-spacing: -.017em; text-wrap: balance;
+}
+.narada-prose { min-width: 0; max-width: 71ch; color: #354035; font: 400 1.025rem/1.7 var(--font-body); }
+.narada-prose > p { margin: 0 0 .9rem; }
+.narada-prose > :last-child, .narada-mantra > :last-child { margin-bottom: 0; }
+.narada-chapter blockquote {
+  margin: .95rem 0 1.1rem; padding: .2rem 1rem; border-inline-start: 2px solid #b8a076;
+  color: var(--pil-green); font: italic 500 1.42rem/1.38 var(--pil-serif);
+}
+.narada-mantra {
+  margin: .9rem 0 1.1rem; padding: .85rem 1.1rem; border-inline-start: 2px solid #ae935f;
+  background: #f3eee2; scroll-margin-block-start: 1rem;
+}
+.narada-mantra figcaption { margin-bottom: .38rem; color: #63543a; font: 600 .83rem/1.4 var(--font-body); }
+.narada-mantra p { margin: .2rem 0 0; }
+.narada-mantra .narada-sanskrit { font: 400 1.26rem/1.5 "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif; }
+.narada-mantra .narada-transliteration { color: #34432f; font: italic 600 1.42rem/1.25 var(--pil-serif); }
+.pil-walk-mantra { margin-bottom: 0; background: #eef0e6; border-color: #78865e; }
+.pil-walk-mantra .narada-transliteration { font-size: clamp(1.45rem, 2.35vw, 1.85rem); }
+.pil-walk-listen, .narada-back a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem;
+  font: 600 .9rem/1.45 var(--font-body);
+}
+.pil-walk-listen { margin-top: .4rem; }
+:is(.narada-sources, .pil-walk-sources) { border-top: 1px solid var(--pil-rule); }
+:is(.narada-sources, .pil-walk-sources) summary { padding: .8rem 0; width: fit-content; min-height: 2.75rem; color: var(--pil-green); cursor: pointer; font: 600 .9rem/1.5 var(--font-body); }
+:is(.narada-sources, .pil-walk-sources) p { max-width: 78ch; color: #495242; margin: .2rem 0 .75rem; font: 400 .9rem/1.6 var(--font-body); }
+.narada-back { margin: .4rem 0 0; }
+.narada-reader :is(a, summary, [tabindex]):focus-visible { outline: 2px solid #657b58; outline-offset: 2px; }
+@media (max-width: 800px) {
+  .narada-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .7rem; }
+  .narada-chapter { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+}
+@media (max-width: 650px) {
+  .narada-front { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .narada-front img { max-height: 15rem; }
+  .narada-front h1 { font-size: clamp(1.95rem, 6.3vw, 2.4rem); }
+  .narada-front p { margin-top: .45rem; font-size: 1rem; }
+  .narada-prose { font-size: 1rem; }
+}
+
+.pil-other-roads a {
+  display: grid; grid-template-columns: minmax(4.6rem, 28%) minmax(0, 1fr);
+  align-items: center; gap: .65rem; padding: .48rem 1.22rem .12rem .12rem;
+}
+.pil-other-roads img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .42rem; }
+.pil-account-reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.2rem, 30%); align-items: start; gap: clamp(.85rem, 1.65vw, 1.6rem); }
+.pil-account-reading .pil-prose { min-width: 0; }
+.pil-account-photo { margin: 0; }
+.pil-account-photo img { width: auto; height: auto; max-width: 100%; max-height: 24rem; margin: 0 auto; border-radius: .5rem; }
+
+@media (max-width: 650px) {
+  .pil-account-reading { grid-template-columns: 1fr; }
+  .pil-account-photo img { max-height: min(24rem, 58svh); }
+}
+@media (max-width: 480px) {
+  .pil-other-roads a { padding: .42rem 1.2rem .42rem 0; }
+  .pil-other-roads img { aspect-ratio: 40 / 23; }
+}
+@media print {
+  .narada-reader:not(:target):not(:has(:target)) { display: block; }
+  .narada-crumb, .narada-chapters, .narada-back { display: none; }
+}

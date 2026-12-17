@@ -1,0 +1,40 @@
+/* Shared Food editorial header, based on the approved Sweets & Festive Treats layout. */
+body.food-unified-page{background:#fbfaf7;color:#334a35}
+.food-unified-page .food-unified-main{max-width:1290px;margin:0 auto;padding:1.4rem clamp(1.15rem,3vw,2.7rem) 3.25rem}
+.food-unified-breadcrumb{font:500 .75rem/1.4 Mulish,sans-serif;letter-spacing:.045em;color:#7c725f;margin:.4rem 0 1.5rem}
+.food-unified-breadcrumb a{color:#4a684f;text-underline-offset:3px}
+.food-unified-breadcrumb span{margin:0 .35rem;color:#a69e90}
+.food-unified-hero{display:grid;grid-template-columns:minmax(285px,.85fr) minmax(0,1.55fr);gap:clamp(1.6rem,4.4vw,4.25rem);align-items:center;margin-bottom:2.1rem}
+.food-unified-portrait{margin:0;align-self:stretch;position:relative;max-height:310px}
+.food-unified-portrait img{width:100%;height:100%;max-height:310px;object-fit:cover;object-position:center 38%;display:block;border-radius:15px}
+.food-unified-headline{padding:.2rem 0}
+.food-unified-headline h1{font:italic 500 clamp(2.75rem,4.65vw,4.85rem)/1.02 'Cormorant Garamond',Georgia,serif;color:#2b4a2e;margin:0 0 .3rem;letter-spacing:-.03em}
+.food-unified-headline p{font:400 clamp(.94rem,1.18vw,1.04rem)/1.65 Mulish,sans-serif;color:#40483d;max-width:66ch;margin:.8rem auto 0}
+.food-unified-headline .food-unified-note{font:italic 400 clamp(1.1rem,1.52vw,1.36rem)/1.4 'Cormorant Garamond',Georgia,serif;color:#526650;margin-top:1.05rem}
+.food-unified-headline .food-unified-diet{font-size:.91rem;color:#4c574b}
+.food-unified-lotus{display:flex;align-items:center;justify-content:center;gap:1rem;max-width:330px;margin:1rem auto}
+.food-unified-lotus span{width:100px;max-width:28%;height:1px;background:#c5b9a2}
+.food-unified-lotus svg{fill:none;stroke:#ad9166;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:32px;height:31px;flex-shrink:0}
+.food-unified-content{max-width:960px;margin:2.1rem auto 2.7rem}
+.food-unified-body-section{padding:1.5rem 0;border-bottom:1px solid #e1dacd}
+.food-unified-body-section h2{font:500 clamp(1.8rem,3vw,2.5rem)/1.15 'Cormorant Garamond',Georgia,serif;color:#304b34;margin:0 0 .8rem}
+.food-unified-body-section p{font:400 1rem/1.85 Mulish,sans-serif;color:#4c554b;max-width:75ch;margin:0}
+.food-unified-footer-diet{margin:2.75rem auto 1.5rem;max-width:860px;border-top:1px solid #ddd6c9;padding:1.15rem 0;color:#536053;font:400 .88rem/1.7 Mulish,sans-serif}
+.food-unified-footer-diet strong{color:#344b39}
+.food-unified-page .annapurna-story-page{max-width:785px;margin:2rem auto}
+.food-unified-page .annapurna-story-page h1{font-size:inherit}
+.food-unified-page .food-related{margin-top:1.75rem}
+@media(max-width:920px){.food-unified-hero{grid-template-columns:minmax(210px,.8fr) minmax(0,1.5fr);gap:1.4rem}.food-unified-headline h1{font-size:clamp(2.25rem,5vw,3.2rem)}.food-unified-headline p{font-size:.9rem}}
+@media(max-width:650px){.food-unified-page .food-unified-main{padding:1rem 1rem 3rem}.food-unified-breadcrumb{margin-bottom:1rem}.food-unified-hero{display:block;margin-bottom:1.4rem}.food-unified-portrait{max-height:260px;margin-bottom:1.5rem}.food-unified-portrait img{height:250px;object-position:center 36%}.food-unified-headline h1{font-size:3.4rem;text-align:center}.food-unified-headline p{font-size:.9rem}.food-unified-lotus{margin:.8rem auto}.food-unified-body-section{padding:1.2rem 0}.food-unified-content{margin:1.7rem 0}.food-unified-page .annapurna-story-page{margin:1.3rem auto}}
+
+/* Final Food page alignment: shared top alignment and centered editorial notes. */
+@media(min-width:651px){
+  .food-unified-page .food-unified-hero{align-items:start}
+  .food-unified-page .food-unified-portrait{height:310px;max-height:310px}
+  .food-unified-page .food-unified-portrait img{height:310px}
+}
+.food-unified-page .food-unified-headline{padding-top:0}
+.food-unified-page .food-unified-headline h1{margin-top:0}
+.food-subpage main .food-collection-notes{width:100%;max-width:1040px;margin:1.4rem auto 1.6rem;padding:0 clamp(.25rem,2vw,1.25rem);text-align:center;box-sizing:border-box}
+.food-subpage main .food-collection-notes p{max-width:none;margin:.38rem auto;font:400 .8rem/1.65 Mulish,sans-serif;color:#787b70;text-align:center}
+@media(max-width:650px){.food-unified-page .food-unified-portrait{height:250px}.food-subpage main .food-collection-notes{margin:1.1rem auto 1.4rem}}

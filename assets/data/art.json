@@ -1,0 +1,432 @@
+{
+ "items": [
+  {
+   "src": "assets/img/art/art-001.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-002.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-003.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-004.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-005.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-006.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-007.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-008.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-009.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-010.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-011.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-012.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-013.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-014.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-015.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-016.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-017.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-018.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-019.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-020.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-021.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-022.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-023.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-024.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-025.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-026.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-027.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-028.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-029.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-030.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-031.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-032.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-033.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-034.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-035.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-036.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-037.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-038.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-039.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-040.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-041.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-042.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-043.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-044.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-045.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-046.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-047.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-048.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-049.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-050.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-051.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-052.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-053.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-054.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-055.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-056.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-057.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-058.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-059.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-060.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-061.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-062.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-063.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-064.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-065.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-066.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-067.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-068.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-069.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-070.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-071.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-072.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-073.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-074.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-075.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-076.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-077.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-078.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-079.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-080.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-081.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-082.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-083.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-084.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-085.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-086.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-087.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-088.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-089.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-090.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-091.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-092.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-093.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-094.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-095.mp4",
+   "type": "video"
+  },
+  {
+   "src": "assets/img/art/art-096.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-097.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-098.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-099.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-100.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-101.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-102.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-103.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-104.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-105.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-106.webp",
+   "type": "image"
+  },
+  {
+   "src": "assets/img/art/art-107.mp4",
+   "type": "video"
+  }
+ ]
+}

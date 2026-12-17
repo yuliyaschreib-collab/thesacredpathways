@@ -1,0 +1,1821 @@
+/* =============================================================
+   THE SACRED PATHWAYS — style.css
+   One visual language for every page. Edit tokens here and the
+   whole site follows. Sections are labeled in plain language
+   so they are easy to find.
+   ============================================================= */
+
+
+/* -------------------------------------------------------------
+   1. DESIGN TOKENS
+   The only colors and fonts the site is allowed to use.
+   Change a value here to change it everywhere.
+   ------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --tiffany: #81D8D0;   /* homepage background, interior masthead + frame */
+  --ivory:   #F6F1E7;   /* interior reading surface */
+  --gold:    #C4A265;   /* headings, hairline rules, petal glow, hover underline */
+  --gold-dark: #8C6E3A; /* engraved wordmark edge + topbar hover */
+  --ink:     #2B2723;   /* body text */
+  --stone:   #8A8175;   /* dates, captions, small labels */
+
+  /* Iridescent — the ONE place the flat site allows a gradient, scoped to the
+     Books roadmap. Mother-of-pearl drawn from the palette: tiffany + gold, warmed
+     with a soft rose and cooled with a soft lavender. Used only on the journey
+     spine, waypoint nodes, map frame, and the cover edge. */
+  --rose:     #E4B7C7;
+  --lavender: #B9AEE0;
+  --iridescent: linear-gradient(125deg,
+      var(--tiffany) 0%, var(--gold) 26%, var(--rose) 50%,
+      var(--lavender) 74%, var(--tiffany) 100%);
+
+  /* Fonts (loaded from Google Fonts in each page's <head>) */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body:    "Mulish", system-ui, -apple-system, sans-serif;
+
+  /* Vertical rhythm: generous space between sections.
+     6rem on desktop, reduced on phones in the responsive section. */
+  --space-section: 6rem;
+
+  /* Reading column width */
+  --measure: 640px;
+
+  /* Motion timing (honored only when motion is allowed) */
+  --fade-page: 700ms;          /* page load + page-to-page crossfade */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* How far a petal blooms outward when chosen, and how long the bloom
+     takes. Values taken from the original lotus artwork. */
+  --travel: clamp(16px, 2.4vmin, 28px);
+  --petal-dur: 520ms;
+}
+
+
+/* -------------------------------------------------------------
+   2. RESET + BASELINE
+   A small, deliberate reset. Border-box everywhere.
+   ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, h1, h2, h3, p, ul, ol, li, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; }
+
+a { color: inherit; }
+
+/* Hidden from sight, still read by screen readers (for the homepage title). */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+
+/* -------------------------------------------------------------
+   3. TYPE SCALE
+   Only four roles exist. Do not invent a fifth.
+   ------------------------------------------------------------- */
+
+/* Display — the largest, most spacious heading */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+/* Heading — section titles */
+.t-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
+/* Body — reading text. (This is also the <body> default above.) */
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+/* Small — dates, captions, labels, navigation */
+.t-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+}
+
+
+/* -------------------------------------------------------------
+   4. PAGE FADE (load + crossfade between pages)
+   Body starts invisible and fades in once. On navigation JS adds
+   .is-leaving to fade out, then changes the page. Reduced-motion
+   shows everything instantly (see section 11).
+   ------------------------------------------------------------- */
+body.fade {
+  opacity: 0;
+  transition: opacity var(--fade-page) var(--ease-soft);
+}
+body.fade.is-ready  { opacity: 1; }   /* fade in on load */
+body.fade.is-leaving { opacity: 0; }  /* fade out before navigating */
+
+
+/* =============================================================
+   5. HOMEPAGE — the sanctuary
+   One full screen, solid tiffany, the lotus centered, five petals
+   for navigation, and a quiet line of links at the foot.
+   ============================================================= */
+body.home {
+  background: url("../../background.png") center / cover no-repeat;
+  min-height: 100vh;
+  min-height: 100svh;            /* avoids mobile browser-bar clipping */
+  margin: 0;
+  display: flex;
+  flex-direction: column;        /* top bar, then lotus, then foot */
+  overflow: hidden;              /* the homepage never scrolls */
+  position: relative;
+}
+
+/* FIX 1b — the vignette: darker teal gathers at the edges and corners
+   of the page, deepest in the corners, so the bright centre feels
+   grounded. It sits over everything but never blocks a click
+   (pointer-events: none), and the middle stays fully transparent. */
+body.home::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+      rgba(18, 58, 54, 0) 30%,
+      rgba(18, 58, 54, 0.30) 62%,
+      rgba(18, 58, 54, 0.62) 100%);
+}
+
+/* The middle area that centers the lotus (and its hint) between the
+   top bar and foot. */
+.home__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vmin, 1.25rem);
+  padding: 1rem;
+  /* Above the vignette (z-index 1): WELCOME, the lotus, and the
+     tagline keep their true colours; the vignette darkens only the
+     background around them. */
+  position: relative;
+  z-index: 2;
+}
+
+/* FIX 4 — a quiet greeting above the symbol. The stage's small gap
+   keeps it (and the invitation below) within about 40px of the lotus,
+   so greeting, symbol, and invitation read as one unit. */
+.lotus__welcome {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.4vmin, 1.8rem);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;             /* balance the trailing letter-spacing */
+  text-transform: uppercase;
+  /* Clean readable white with one subtle crisp shadow for contrast
+     against the teal — the letters themselves stay sharp. */
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.45);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* A quiet invitation beneath the lotus: it tells visitors the petals
+   are the way in, then fades away the moment a petal is engaged. */
+.lotus__cue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 3vmin, 1.6rem);
+  letter-spacing: 0.04em;
+  /* Readable white with one subtle crisp shadow against the teal. */
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.45);
+  opacity: 0.9;
+  text-align: center;
+  pointer-events: none;        /* never blocks petal interaction */
+  transition: opacity 500ms var(--ease-soft);
+}
+/* Step aside when the visitor hovers or keyboard-focuses the lotus. */
+.lotus:hover ~ .lotus__cue,
+.lotus:focus-within ~ .lotus__cue { opacity: 0; }
+
+/* On the homepage the top bar is fully transparent — no band, no
+   gradient — so the watery background runs to the top of the page and
+   the links, wordmark, and hairline sit directly on it. position +
+   z-index keep the text above the vignette so nothing dims it.
+   The doubled class (.topbar.topbar--home) is required: it outranks
+   the shared `.topbar` masthead rule further down, which otherwise
+   wins the specificity tie and paints this bar tiffany. */
+.topbar.topbar--home {
+  background: transparent;
+  position: relative;
+  z-index: 2;
+}
+/* Homepage only: the nav links are readable white on the teal, with
+   one subtle crisp shadow. Interior pages keep their ink links. */
+.topbar--home .topbar__nav a {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.4);
+}
+.topbar--home .topbar__nav a:hover,
+.topbar--home .topbar__nav a:focus-visible {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+
+/* ---- Inner pages: an ivory masthead with dark teal lettering ----
+   Every page except the homepage. The homepage bar stays transparent
+   over the water, so it is excluded rather than overridden. :not()
+   also outranks the shared `.topbar` rule, the way .topbar--home
+   above has to. The gold hairline under the wordmark is kept: it is
+   the one warm detail holding the band to the rest of the site. */
+.topbar:not(.topbar--home) {
+  background: #F5F1E8;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+.topbar:not(.topbar--home) .topbar__brand {
+  color: #245B57;
+  /* Cormorant 500, loaded alongside 300 and 400 on these pages: the
+     same letterform, standing a little firmer against the ivory. */
+  font-weight: 500;
+}
+.topbar:not(.topbar--home) .topbar__brand:hover,
+.topbar:not(.topbar--home) .topbar__brand:focus-visible { color: #1A4642; }
+.topbar:not(.topbar--home) .topbar__nav a { color: #245B57; }
+
+/* The square that holds every lotus layer. Scales to fit any
+   screen with room to spare, so nothing is ever clipped. The third
+   value in min() keeps the enlarged symbol from outgrowing the
+   screen: it reserves about 360px of height so the top bar, WELCOME,
+   tagline, and the "next gathering" line (with its breathing room)
+   always fit above and below it without scrolling or clipping (the
+   homepage never scrolls). */
+.lotus {
+  position: relative;
+  width: min(84vmin, 720px, calc(100svh - 360px));
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* FIX 1a — a compact, neutral-ivory pool of light hugging the symbol.
+   Deliberately small and untinted: it grounds the lotus in its own
+   soft light without casting any colour over the rest of the page.
+   Gentle stops, so there is no visible edge anywhere. */
+.lotus::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  /* The bright focus sits at 58% height — nestled down toward the
+     flower — so the orb and the lotus read as one connected form. */
+  background: radial-gradient(circle at 50% 58%,
+      rgba(246, 241, 231, 0.30) 0%,
+      rgba(246, 241, 231, 0.18) 35%,
+      rgba(246, 241, 231, 0.08) 55%,
+      rgba(246, 241, 231, 0) 72%);
+}
+
+/* On first load the whole symbol fades in slowly. */
+.lotus.intro { opacity: 0; }
+.lotus.intro.is-ready {
+  opacity: 1;
+  transition: opacity 1400ms var(--ease-soft);
+}
+
+/* Each artwork layer fills the square and stacks. */
+.lotus__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;          /* clicks are handled by the hit layer */
+}
+.lotus__base { z-index: 1; }
+
+/* The five petals sit above the base, plus four "full leaf" overlays
+   (one per side petal) that fade in when their petal blooms. */
+.lotus__petal {
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--petal-dur) var(--ease-soft),
+              filter    var(--petal-dur) var(--ease-soft),
+              opacity   var(--petal-dur) var(--ease-soft);
+  will-change: transform, filter;
+}
+
+/* The fuller-leaf overlays start invisible and crossfade in on bloom. */
+.lotus__petal.full { opacity: 0; }
+
+/* Outward direction each petal travels when chosen (unit-ish vectors
+   radiating from the base of the lotus, matched to the artwork). */
+.lotus__petal[data-id="center"] { --dx: 0;     --dy: -1;    }
+.lotus__petal[data-id="ileft"]  { --dx: -0.63; --dy: -0.77; }
+.lotus__petal[data-id="iright"] { --dx: 0.63;  --dy: -0.77; }
+.lotus__petal[data-id="oleft"]  { --dx: -0.97; --dy: -0.22; }
+.lotus__petal[data-id="oright"] { --dx: 0.97;  --dy: -0.22; }
+
+/* When chosen: the petal blooms outward and brightens with a warm glow. */
+.lotus__petal.is-active {
+  transform: translate3d(calc(var(--dx) * var(--travel)),
+                         calc(var(--dy) * var(--travel)), 0);
+  filter: brightness(1.1)
+          drop-shadow(0 0 10px rgba(255, 222, 150, 0.45))
+          drop-shadow(0 0 22px rgba(255, 210, 130, 0.30));
+}
+/* ...and its fuller leaf fills in. */
+.lotus__petal.full.is-active { opacity: 1; }
+
+/* FIX 2a — the one-time welcome demo (driven by main.js): each petal
+   lifts a little way (60% of a full bloom) and shows its name, then
+   settles while the next one rises. The classes reuse the same
+   transition already on the petals, so the motion matches hover. */
+.lotus__petal.is-demo {
+  transform: translate3d(calc(var(--dx) * var(--travel) * 0.6),
+                         calc(var(--dy) * var(--travel) * 0.6), 0);
+  filter: brightness(1.06)
+          drop-shadow(0 0 8px rgba(255, 222, 150, 0.35));
+}
+.lotus__label.is-demo { opacity: 0.9; }
+
+/* A single transparent surface on top catches pointer events and
+   maps them to the correct petal by position (see main.js). */
+.lotus__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: pointer;
+  background: transparent;
+}
+
+/* The petal labels. Real links, so they are keyboard-focusable and
+   navigate on Enter. Hidden until their petal is chosen.
+   The container must let pointer events fall through to the hit layer
+   below it — otherwise this invisible box would swallow every hover and
+   click. Individual labels re-enable pointer events only when active. */
+.lotus__labels { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.lotus__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-soft);
+  text-shadow: 0 1px 12px rgba(43, 39, 35, 0.25);
+  /* Invisible labels must not catch stray mouse/touch clicks. Keyboard
+     focus and Enter are unaffected by pointer-events, so links stay
+     fully accessible; they only become clickable once revealed. */
+  pointer-events: none;
+}
+.lotus__label.is-active { opacity: 1; pointer-events: auto; }
+
+/* A visible focus ring for keyboard users. */
+.lotus__label:focus-visible {
+  outline: none;
+  opacity: 1;
+}
+.lotus__label:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -0.45em;
+  transform: translateX(-50%);
+  width: 1.6em; height: 1px;
+  background: var(--gold);
+}
+
+/* Petal label positions, matched to the artwork (left to right). */
+.lotus__label[data-id="oleft"]  { left: 20%;   top: 86%; }  /* Art   */
+.lotus__label[data-id="ileft"]  { left: 25.5%; top: 64%; }  /* Psychology */
+.lotus__label[data-id="center"] { left: 50%;   top: 64%; }  /* Spirituality */
+.lotus__label[data-id="iright"] { left: 74.5%; top: 64%; }  /* Pilgrimages */
+.lotus__label[data-id="oright"] { left: 80%;   top: 86%; }  /* Food */
+
+/* =============================================================
+   5b. THE LOTUS IN THREE DIMENSIONS
+   The golden symbol as a real 3D object, with five petals standing
+   in a ring at the base of the flower. Turning it brings each
+   pathway to the front.
+
+   Nothing here shows until the model is loaded and running: the
+   script adds `is-3d` to the body, which swaps the flat lotus for
+   this one. Until then — and forever, if WebGL is unavailable —
+   the flat lotus is what visitors see.
+   ============================================================= */
+.lotus3d { display: none; }
+
+body.is-3d .lotus3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.6rem, 2vmin, 1.1rem);
+  position: relative;
+  z-index: 3;
+  /* The whole emblem fades up once, the way the flat lotus does. */
+  animation: lotus3d-in 1200ms var(--ease-soft) both;
+}
+
+/* The flat lotus and its hint stand down once the 3D one is running. */
+body.is-3d .lotus,
+body.is-3d .lotus__cue--flat { display: none; }
+.lotus__cue--turn { display: none; }
+body.is-3d .lotus__cue--turn { display: block; }
+
+@keyframes lotus3d-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* The square the lotus turns in. Sized like the flat lotus, with a
+   little more headroom reserved for the dial of names beneath it. */
+.lotus3d__stage {
+  position: relative;
+  width: min(88vmin, 760px, calc(100svh - 380px));
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  cursor: grab;
+  touch-action: pan-y;            /* sideways is ours; up and down is the page's */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lotus3d__stage:active { cursor: grabbing; }
+
+/* The same compact pool of ivory light that grounds the flat lotus. */
+.lotus3d__stage::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 58%,
+      rgba(246, 241, 231, 0.30) 0%,
+      rgba(246, 241, 231, 0.18) 35%,
+      rgba(246, 241, 231, 0.08) 55%,
+      rgba(246, 241, 231, 0) 72%);
+}
+
+.lotus3d__canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- the dial: five names, left to right as the petals always sat ---- */
+.lotus3d__dial {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.8rem, 2.6vw, 2.1rem);
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+
+.lotus3d__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 2vmin, 1.3rem);
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.44);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15em;
+  transform: scale(1);
+  transform-origin: 50% 100%;
+  transition: color 420ms var(--ease-soft),
+              border-color 420ms var(--ease-soft),
+              text-shadow 420ms var(--ease-soft),
+              transform 420ms var(--ease-soft);
+}
+.lotus3d__name:hover { color: rgba(255, 255, 255, 0.85); }
+
+/* The pathway facing the visitor. The flower turns on its own
+   (assets/js/lotus-autoturn.js), so this mark travels along the row
+   as it turns and has to be visible at a glance: full white, a lit
+   underline, and a breath of size. Transform, not letter-spacing,
+   so the five names never shuffle sideways as the mark passes. */
+.lotus3d__name.is-active {
+  color: #FFFFFF;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.40),
+               0 1px 3px rgba(20, 45, 42, 0.45);
+  border-bottom-color: rgba(255, 255, 255, 0.88);
+  transform: scale(1.07);
+}
+.lotus3d__name:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---- narrow screens: the name facing you, plus a mark per pathway ---- */
+.lotus3d__compact { display: none; }
+
+.lotus3d__now {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-decoration: none;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.45);
+}
+
+.lotus3d__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+}
+
+.lotus3d__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 400ms var(--ease-soft),
+              transform 400ms var(--ease-soft);
+}
+.lotus3d__dot.is-active {
+  background: #FFFFFF;
+  transform: scale(1.45);
+}
+.lotus3d__dot:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 3px;
+}
+
+/* Five long words will not sit side by side on a phone, so below this
+   width the dial gives way to the single name facing the visitor. */
+@media (max-width: 700px) {
+  body.is-3d .lotus3d__dial { display: none; }
+  body.is-3d .lotus3d__compact { display: block; }
+  .lotus3d__stage { width: min(96vmin, 700px, calc(100svh - 330px)); }
+}
+
+/* Someone who prefers less movement gets the emblem without the
+   fade-up; the flower still turns, but it goes straight to each
+   petal rather than easing and settling (see lotus3d.js). */
+@media (prefers-reduced-motion: reduce) {
+  body.is-3d .lotus3d { animation: none; }
+}
+
+/* The quiet foot of the homepage: just the "next gathering" line now
+   (the page links live in the top bar). */
+.home__foot {
+  flex: 0 0 auto;
+  z-index: 6;
+  text-align: center;
+  padding: 0 1.25rem 3rem;   /* generous room below the gathering line */
+}
+
+/* "Next gathering" — a soft gold line, fed from latest.json. Wraps
+   (rather than clipping) on narrow screens. */
+.home__next {
+  margin: 0;
+  max-width: 34rem;
+  margin-inline: auto;
+  white-space: normal;
+  line-height: 1.6;
+}
+.home__next a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  /* Readable white (was gold) with one subtle crisp shadow. */
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.4);
+  opacity: 0.9;
+  border-bottom: 1px solid transparent;
+  transition: opacity 300ms var(--ease-soft), border-color 300ms var(--ease-soft);
+}
+.home__next a:hover,
+.home__next a:focus-visible {
+  opacity: 1;
+  border-bottom-color: #FFFFFF;
+  outline: none;
+}
+.home__next .label {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(20, 45, 42, 0.4);
+  opacity: 0.85;
+}
+
+.home__links {
+  text-align: center;
+}
+.home__links a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--gold);
+  opacity: 0.45;
+  transition: opacity 400ms var(--ease-soft);
+}
+.home__links a:hover,
+.home__links a:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+.home__links .sep {
+  color: var(--gold);
+  opacity: 0.3;
+  margin: 0 0.6rem;
+}
+
+
+/* =============================================================
+   6. INTERIOR PAGES — pathway + content template
+   A slim tiffany masthead over an ivory reading surface.
+   ============================================================= */
+body.page {
+  background: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Slim tiffany top bar: the brand wordmark in the center, with
+   About + In Person at the left and Online + Contact at the right.
+   Appears on every interior page; the homepage navigates via the lotus. */
+.topbar {
+  background: var(--tiffany);
+  padding: 1.1rem clamp(1.25rem, 5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+/* Five links now share the bar (About · In Person · Online, wordmark,
+   Contact · Media & Press). The gap and tracking are a little tighter
+   than they were at four, which is what keeps the wordmark centred on
+   a 1024px laptop instead of drifting left. */
+.topbar__nav {
+  flex: 1 1 0;
+  display: flex;
+  gap: 1.05rem;
+}
+.topbar__nav--left  { justify-content: flex-start; }
+.topbar__nav--right { justify-content: flex-end; }
+.topbar__nav a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: border-color 300ms var(--ease-soft), color 300ms var(--ease-soft);
+}
+.topbar__nav a:hover,
+.topbar__nav a:focus-visible {
+  border-bottom-color: var(--gold-dark);
+  color: var(--gold-dark);
+  outline: none;
+}
+
+/* The brand wordmark — majestic but restrained: Cormorant in gold with
+   a fine dark-gold engraved edge, generously letter-spaced, and a short
+   dark-gold hairline beneath. Subtle, not overbearing. */
+.topbar__brand {
+  flex: 0 0 auto;
+  position: relative;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;             /* balance the trailing letter-spacing */
+  text-transform: uppercase;
+  text-decoration: none;
+  /* The exact gold of the lotus artwork: #DBBC6A is the median colour
+     sampled from the petal-body pixels of petal-center.png, so the
+     wordmark visibly matches the symbol. Hover uses the petal's lit
+     face (#E4C97A), also sampled. */
+  color: #DBBC6A;
+  padding-bottom: 0.4rem;
+  transition: color 300ms var(--ease-soft);
+}
+.topbar__brand::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 38%; height: 1px;
+  background: var(--gold-dark);
+  opacity: 0.6;
+}
+.topbar__brand:hover,
+.topbar__brand:focus-visible { color: #E4C97A; outline: none; }
+
+/* HERO — a full-width image opening every page except home, with a large
+   white title + intro centered over it. A flat dark tint keeps the white
+   text readable (a solid overlay, not a gradient). */
+.hero {
+  position: relative;
+  min-height: clamp(340px, 56vh, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 31, 26, 0.42);
+  z-index: 1;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--measure);
+  padding: 3.5rem clamp(1.5rem, 5vw, 2rem);
+  text-align: center;
+  color: #fff;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.12;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.35);
+}
+.hero__intro {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* A hero with no photograph yet: the words keep their place and the
+   room stays open for a picture to come. White-on-dark makes no sense
+   without an image behind it, so the type takes the page's own colours
+   and the dark tint is dropped along with the picture. */
+.hero--empty {
+  background: var(--ivory);
+}
+.hero--empty .hero__title {
+  color: var(--gold);
+  text-shadow: none;
+}
+.hero--empty .hero__intro {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* The single centered reading column. */
+.reading {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-section) clamp(1.25rem, 5vw, 2rem);
+}
+
+/* The page's lead heading (Display role). */
+.reading__lead {
+  margin-bottom: 1rem;
+}
+.reading__intro {
+  font-size: 1.08rem;
+  margin-bottom: var(--space-section);
+}
+
+/* A reading block that follows another block on the same page and
+   should not re-add the big top gap. */
+.reading--tight { padding-top: 0; }
+
+/* A content section: a heading, then prose, then space. */
+.section { margin-bottom: var(--space-section); }
+.section > .t-heading { margin-bottom: 1.25rem; }
+.section p + p { margin-top: 1.25rem; }
+.section p + .t-heading { margin-top: 2.5rem; }
+
+/* A quiet line of years under a heading, as on the Pilgrimages page.
+   Same small stone lettering the events list uses for its dates. */
+.section__years {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  margin: -0.75rem 0 1.25rem;
+}
+
+/* Links inside reading text: underline appears on hover only. */
+.reading a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1px;
+  transition: color 300ms var(--ease-soft);
+}
+.reading a:hover,
+.reading a:focus-visible {
+  color: var(--gold);
+  outline: none;
+}
+
+/* The single thin gold hairline that separates sections.
+   Used instead of boxes or containers. */
+.rule {
+  border: 0;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.45;
+  max-width: var(--measure);
+  margin: 0 auto var(--space-section) auto;
+}
+
+/* A short centered mark (e.g. a closing line). Only short text is centered. */
+.mark {
+  text-align: center;
+  color: var(--stone);
+}
+
+/* Editor placeholders for copy still to be written by Yulia.
+   Subdued so they read as notes, not finished text. */
+.todo {
+  color: var(--stone);
+  font-style: italic;
+}
+
+/* A definition-style detail list (e.g. circle options) — no boxes,
+   just indentation and space. */
+.detail { margin-top: 1.5rem; }
+.detail dt {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.detail dd { margin: 0 0 1.5rem 0; }
+
+
+/* -------------------------------------------------------------
+   7. LATEST list (rendered from assets/data/latest.json)
+   A small, subdued list at the foot of interior pages.
+   ------------------------------------------------------------- */
+.latest { margin-top: 1rem; }
+.latest__title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 1.25rem;
+}
+.latest__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+.latest__date {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  flex: 0 0 auto;
+}
+.latest__link {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.08rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  transition: border-color 300ms var(--ease-soft);
+}
+.latest__link:hover,
+.latest__link:focus-visible {
+  border-bottom-color: var(--gold);
+  outline: none;
+}
+
+
+/* -------------------------------------------------------------
+   8. EVENTS list (in-person / online pages)
+   A calm list: date, title, description, how to register.
+   ------------------------------------------------------------- */
+.event { margin-bottom: var(--space-section); }
+.event__date {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.5rem;
+}
+.event__title { margin-bottom: 0.75rem; }
+.event__register { margin-top: 1rem; }
+
+
+/* -------------------------------------------------------------
+   9. FOOTER — quiet navigation, consistent on every interior page
+   ------------------------------------------------------------- */
+.footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 2rem) 4rem;
+  text-align: center;
+}
+.footer__links a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--gold);
+  opacity: 0.7;
+  transition: opacity 300ms var(--ease-soft);
+}
+.footer__links a:hover,
+.footer__links a:focus-visible { opacity: 1; outline: none; }
+.footer__links .sep { color: var(--gold); opacity: 0.4; margin: 0 0.6rem; }
+.footer__note {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+}
+
+
+/* -------------------------------------------------------------
+   10. RESPONSIVE — phones
+   Less vertical space so reading stays comfortable.
+   ------------------------------------------------------------- */
+@media (max-width: 600px) {
+  :root { --space-section: 4rem; }
+  .lotus__label { font-size: 1.3rem; }
+
+  /* Phones: the lotus fills the width of the small screen edge to
+     edge (the stage's padding provides the breathing room; max-width
+     in the base rule stops it overflowing). */
+  .lotus { width: min(104vmin, 700px); }
+
+  /* On phones the bar stacks into centered rows so nothing clips:
+     the wordmark, then About · In Person, then Online · Contact. */
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+  .topbar__brand {
+    order: -1;
+    flex: 0 0 auto;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    text-indent: 0;
+  }
+  .topbar__nav { flex: 0 0 auto; justify-content: center; gap: 1.4rem; }
+  .topbar__nav a { font-size: 0.74rem; letter-spacing: 0.08em; }
+
+  /* Keep the "next gathering" line comfortably within a narrow screen. */
+  .home__next a, .home__next .label { font-size: 0.72rem; letter-spacing: 0.08em; }
+  .home__foot { padding-bottom: 2.25rem; }
+}
+
+
+/* -------------------------------------------------------------
+   10b. TOUCH SCREENS — no hover exists, so nothing may hide
+   behind it. The petal labels stay visible all the time and a
+   single tap navigates (see main.js). The centre label sits a
+   little higher so the three middle names never overlap.
+   ------------------------------------------------------------- */
+@media (hover: none) {
+  /* FIX 2b — the path names are always visible on touch screens, at
+     full strength with a soft dark halo behind each word so the ivory
+     text reads clearly against the light teal at arm's length. */
+  .lotus__label {
+    opacity: 1;
+    pointer-events: auto;
+    font-size: 1rem;
+    text-shadow:
+      0 1px 3px rgba(30, 52, 48, 0.65),
+      0 0 12px rgba(30, 52, 48, 0.55),
+      0 0 24px rgba(30, 52, 48, 0.35);
+  }
+  .lotus__label.is-active { opacity: 1; }
+  .lotus__label[data-id="center"] { top: 55%; }
+  /* The two long middle names sit nearest the screen edges; nudge
+     them inward so they never clip on a narrow phone. */
+  .lotus__label[data-id="ileft"]  { left: 27.5%; }
+  .lotus__label[data-id="iright"] { left: 72.5%; }
+  /* The hint under the lotus reads differently when petals are lit. */
+  .lotus:hover ~ .lotus__cue,
+  .lotus:focus-within ~ .lotus__cue { opacity: 0.5; }
+}
+
+/* The very narrowest phones: slightly smaller labels so Psychology
+   and Pilgrimages keep clear air at the edges. */
+@media (hover: none) and (max-width: 380px) {
+  .lotus__label { font-size: 0.92rem; }
+}
+
+
+/* -------------------------------------------------------------
+   11. REDUCED MOTION
+   If the visitor prefers less motion, show everything instantly
+   and still. Nothing fades, nothing transitions.
+   ------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  body.fade { opacity: 1 !important; }
+  .lotus.intro { opacity: 1 !important; }
+  /* The petal still brightens and fills (instantly), but it does not
+     travel outward — the symbol simply appears and lights up. */
+  .lotus__petal.is-active,
+  .lotus__petal.is-demo { transform: translate3d(0, 0, 0) !important; }
+}
+
+
+/* =============================================================
+   14. ART — the river gallery
+   The artwork flows down the page like stepping stones across
+   water: one calm centered column on phones (the priority), and
+   stones alternating left and right of a dotted gold spine on
+   wider screens. Media is built by main.js from art.json; the
+   lightbox reuses the .vflb styles below. Everything works by
+   tap — nothing hides behind hover.
+   ============================================================= */
+.river {
+  max-width: 960px;
+  margin: 0 auto var(--space-section);
+  padding: 0 clamp(1.25rem, 5vw, 2rem);
+}
+.river__flow {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 6vmin, 3rem);
+}
+/* The dotted gold spine down the middle of the water. */
+.river__flow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 2px dotted rgba(196, 162, 101, 0.55);
+}
+.river__stone {
+  position: relative;
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+/* A small gold stone where each piece touches the spine. On phones
+   the media covers the centre line, so the mark quietly disappears
+   behind it; on wide screens it sits visibly on the water. */
+.river__stone::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196, 162, 101, 0.22);
+  transform: translate(-50%, -50%);
+}
+/* One piece of art: image button or video figure. Rounded, softly
+   shadowed, hairline gold border over a whisper of teal. */
+.river__media {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(196, 162, 101, 0.5);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ivory);
+  box-shadow: 0 10px 26px rgba(43, 39, 35, 0.16),
+              0 0 0 4px rgba(129, 216, 208, 0.18);
+  font: inherit;
+}
+button.river__media { cursor: zoom-in; }
+.river__media img,
+.river__media video { display: block; width: 100%; height: auto; }
+/* Keyboard focus stays clearly visible. */
+.river__media:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+/* Pointer screens only: a gentle lift on hover (stilled for
+   reduced motion by section 11). */
+@media (hover: hover) {
+  button.river__media {
+    transition: transform 300ms var(--ease-soft),
+                box-shadow 300ms var(--ease-soft);
+  }
+  button.river__media:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(43, 39, 35, 0.2),
+                0 0 0 4px rgba(129, 216, 208, 0.26);
+  }
+}
+/* Wider screens: the stones step left and right across the water,
+   alternating down the page. The dot offsets place each stone's
+   gold mark exactly on the central spine. */
+@media (min-width: 760px) {
+  .river__stone { width: 44%; }
+  .river__stone:nth-child(odd)  { margin: 0 auto 0 3%; }
+  .river__stone:nth-child(even) { margin: 0 3% 0 auto; }
+  .river__stone:nth-child(odd)::before  { left: 106.8%; }
+  .river__stone:nth-child(even)::before { left: -6.8%; }
+}
+
+
+/* =============================================================
+   13. BOOKS — the book feature + the iridescent journey roadmap
+   The one place the flat site permits a gradient. Everything is
+   scoped under .book / .journey so the rest of the site stays
+   plain: iridescence appears only on the cover edge, the map
+   frame, the route spine, and the waypoint nodes.
+   ============================================================= */
+
+/* A slow shimmer for every iridescent surface. */
+@keyframes iri-drift {
+  0%   { background-position:   0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Reusable captioned figure — the site's first figure/figcaption pattern.
+   Caption type is the intended --stone + .t-small role from the tokens. */
+.figure { margin: 0; }
+.figure img { width: 100%; display: block; }
+.figure figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+}
+
+/* -------- The featured book: placeholder cover + jacket blurb + CTA -------- */
+.book {
+  display: flex;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.book__cover {
+  flex: 0 0 auto;
+  position: relative;
+  width: clamp(200px, 44vw, 280px);
+  aspect-ratio: 2 / 3;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(43, 39, 35, 0.24);
+}
+/* Iridescent hairline frame drawn only on the border (mask trick). */
+.book__cover::after,
+.vfmap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--iridescent);
+  background-size: 220% 220%;
+  animation: iri-drift 16s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.book__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.book__cover-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(36,31,26,0.12) 0%, rgba(36,31,26,0.68) 100%);
+}
+.book__cover-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.2rem 1rem 1.4rem; text-align: center;
+}
+.book__cover-title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.25rem, 4vw, 1.55rem); line-height: 1.15;
+  color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.55);
+}
+.book__cover-sub {
+  margin-top: 0.5rem;
+  font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: 0.82rem; line-height: 1.25; color: var(--ivory);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.55);
+}
+.book__cover-author {
+  margin-top: 0.6rem;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ivory);
+}
+/* Subtitle under the jacket heading — the same display italic the rest of the
+   Books section uses for its accents. */
+.book__subtitle {
+  margin-top: -0.4rem; margin-bottom: 1.4rem;
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1.15rem; letter-spacing: 0.01em; color: var(--gold-dark);
+}
+.book__cover-flag {   /* honest little "this is a placeholder" tab */
+  position: absolute; z-index: 3; top: 0.85rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-body); font-size: 0.58rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--stone);
+  background: rgba(246,241,231,0.9); padding: 0.2rem 0.55rem; border-radius: 2px;
+  white-space: nowrap;
+}
+.book__body { flex: 1 1 320px; min-width: 0; }
+.book__cta { margin-top: 1.9rem; }
+
+/* Buy on Amazon: the one solid button on the site, sitting under the
+   title so it is seen before the description. Dark teal from the
+   masthead family, sized past the 44px a thumb needs on a phone. */
+/* Written as .reading .book__buy so it outranks the reading-text link
+   style above, which would otherwise paint the label ink-dark and hang a
+   gold hairline under the button. */
+.reading .book__buy {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 1.35rem 0 2.1rem;
+  padding: 0.85rem 1.9rem;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 0.95rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #FFFFFF; background: #164943;
+  border: 0; border-radius: 8px;
+  text-decoration: none;
+  transition: background 300ms var(--ease-soft),
+              transform 300ms var(--ease-soft);
+}
+.reading .book__buy:hover, .reading .book__buy:focus-visible {
+  background: #0F3833; color: #FFFFFF; transform: translateY(-1px);
+}
+.reading .book__buy:focus-visible {
+  outline: 2px solid var(--gold-dark); outline-offset: 3px;
+}
+.book__status {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-dark);
+}
+.book__waitlist {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: var(--font-display); font-size: 1.35rem; color: var(--gold);
+  text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+  transition: color 300ms var(--ease-soft), border-color 300ms var(--ease-soft);
+}
+.book__waitlist:hover, .book__waitlist:focus-visible {
+  color: var(--gold-dark); border-bottom-color: var(--gold-dark); outline: none;
+}
+
+/* -------- The journey roadmap: breaks out wider than the reading column -------- */
+.journey { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2rem); }
+.journey__intro {
+  max-width: var(--measure); margin: 0 auto var(--space-section);
+  text-align: center; color: var(--stone);
+}
+.journey__fallback {
+  max-width: var(--measure); margin: 0 auto; text-align: center;
+  color: var(--stone); font-style: italic;
+}
+
+.journey-section { margin-bottom: var(--space-section); }
+.journey-section__head { text-align: center; margin-bottom: 2.5rem; }
+.journey-section__part {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--stone);
+}
+.journey-section__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem); line-height: 1.2;
+  color: var(--gold); margin-top: 0.35rem;
+}
+.journey-section__meta {
+  font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.06em;
+  color: var(--stone); margin-top: 0.5rem;
+}
+
+/* -------- The coloured map: the artwork, with a clickable point on each town.
+   The map keeps its own aspect ratio; points are placed by percentage so they
+   stay put at every screen size. The iridescent hairline frame (above) is drawn
+   on .vfmap::after. -------- */
+.vfmap {
+  position: relative; border-radius: 4px; overflow: hidden;
+  margin: 0 auto; max-width: 820px; background: var(--ivory);
+  box-shadow: 0 12px 34px rgba(43, 39, 35, 0.16);
+}
+.vfmap__img { display: block; width: 100%; height: auto; }
+.vfmap__pins { position: absolute; inset: 0; }
+
+/* A point sits on a drawn town marker: a soft ring that warms on hover/focus. */
+.vfpin {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 26px; height: 26px; padding: 0; margin: 0;
+  border: 2px solid transparent; border-radius: 50%;
+  background: transparent; cursor: pointer; z-index: 2;
+  transition: border-color 200ms var(--ease-soft), background-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft);
+}
+.vfpin:hover, .vfpin:focus-visible {
+  border-color: var(--gold);
+  background: rgba(196, 162, 101, 0.18);
+  box-shadow: 0 0 0 3px rgba(246, 241, 231, 0.55);
+  outline: none;
+}
+.vfpin--jump:hover, .vfpin--jump:focus-visible { border-color: var(--gold-dark); }
+/* Added intermediate towns have no printed marker, so they carry their own small
+   dot (gold hairline ring on ivory) that warms on hover like the rest. */
+.vfpin--added::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--ivory); border: 1.5px solid var(--gold); pointer-events: none;
+}
+.vfpin--added:hover::before, .vfpin--added:focus-visible::before { background: var(--gold); }
+/* The town name, shown only on hover/focus. */
+.vfpin__label {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none;
+  font-family: var(--font-body); font-weight: 400; font-size: 0.72rem;
+  letter-spacing: 0.04em; color: var(--ink);
+  background: rgba(246, 241, 231, 0.94); padding: 0.2rem 0.5rem; border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(43, 39, 35, 0.2);
+  opacity: 0; transition: opacity 160ms var(--ease-soft);
+}
+.vfpin:hover .vfpin__label, .vfpin:focus-visible .vfpin__label { opacity: 1; }
+
+/* -------- The photo lightbox -------- */
+body.vflb-lock { overflow: hidden; }
+.vflb {
+  position: fixed; inset: 0; z-index: 1000; display: none;
+  align-items: center; justify-content: center; padding: clamp(0.75rem, 3vw, 2rem);
+}
+.vflb.is-open { display: flex; }
+.vflb__backdrop { position: absolute; inset: 0; background: rgba(30, 27, 23, 0.86); }
+.vflb__dialog {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  max-width: 1000px; width: 100%; max-height: 100%;
+}
+.vflb__stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 0; flex: 1 1 auto;
+}
+.vflb__img {
+  max-width: 100%; max-height: 74vh; border-radius: 3px; display: block;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+.vflb__plate {
+  display: grid; place-items: center; width: min(80vw, 480px); aspect-ratio: 3 / 2;
+  background: var(--ivory); border-radius: 3px;
+  font-family: var(--font-display); font-style: italic; color: var(--stone);
+}
+.vflb__nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border: none; border-radius: 50%;
+  background: rgba(246, 241, 231, 0.9); color: var(--ink);
+  font-size: 1.8rem; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; transition: background 200ms var(--ease-soft);
+}
+.vflb__nav:hover, .vflb__nav:focus-visible { background: #fff; outline: none; }
+.vflb__nav--prev { left: 0.5rem; }
+.vflb__nav--next { right: 0.5rem; }
+.vflb__close {
+  align-self: flex-end; width: 40px; height: 40px; margin-bottom: 0.6rem;
+  border: none; border-radius: 50%; background: rgba(246, 241, 231, 0.9);
+  color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.vflb__close:hover, .vflb__close:focus-visible { background: #fff; outline: none; }
+.vflb__caption { text-align: center; color: var(--ivory); margin-top: 1rem; }
+.vflb__name {
+  font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: #fff; margin: 0;
+}
+.vflb__meta {
+  font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.06em;
+  color: rgba(246, 241, 231, 0.85); margin: 0.3rem 0 0;
+}
+.vflb__meta--suspect { text-decoration: underline dotted var(--gold); }
+.vflb__route {
+  font-family: var(--font-display); font-style: italic; font-size: 1.05rem;
+  color: var(--ivory); margin: 0.35rem 0 0;
+}
+.vflb__stay {
+  font-family: var(--font-display); font-style: italic; font-size: 1.1rem;
+  color: var(--ivory); margin: 0.4rem 0 0;
+}
+.vflb__note {
+  font-family: var(--font-body); font-size: 0.8rem; color: rgba(246, 241, 231, 0.75);
+  margin: 0.5rem auto 0; max-width: 46ch; line-height: 1.5;
+}
+.vflb__counter {
+  font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(246, 241, 231, 0.7); margin: 0.7rem 0 0;
+}
+
+@media (max-width: 700px) {
+  .book { justify-content: center; }
+  .vfpin { width: 30px; height: 30px; } /* easier to tap */
+  .vflb__img { max-height: 60vh; }
+}
+
+/* Touch screens can't hover, so every clickable town shows a soft
+   gold ring all the time — the maps clearly invite a tap. */
+@media (hover: none) {
+  .vfpin {
+    border-color: rgba(196, 162, 101, 0.65);
+    background: rgba(196, 162, 101, 0.14);
+  }
+}
+
+/* Reduced motion: hold the shimmer and pin transitions still. */
+@media (prefers-reduced-motion: reduce) {
+  .book__cover::after,
+  .vfmap::after { animation: none !important; }
+  .vfpin, .vfpin__label, .vflb__nav, .vflb__close { transition: none !important; }
+}
+
+
+/* ---- LET'S MEET (about page) ------------------------------------
+   A wider block than the reading column, so the photograph can stand
+   beside the words. Below 760px the row folds and the picture goes
+   full width above the text. */
+.meet {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-section) clamp(1.25rem, 5vw, 2rem);
+}
+.meet__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  text-align: center;
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+}
+.meet__row {
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.meet__photo {
+  flex: 0 0 auto;
+  width: clamp(240px, 38vw, 400px);
+  margin: 0;
+}
+.meet__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 12px 34px rgba(43, 39, 35, 0.20);
+}
+.meet__body { flex: 1 1 340px; min-width: 0; }
+.meet__body p + p { margin-top: 1.25rem; }
+.meet__hello {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold-dark);
+  margin-bottom: 1.25rem;
+}
+.meet__links {
+  margin-top: 2.25rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+.meet__links a {
+  color: var(--gold-dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 300ms var(--ease-soft), border-color 300ms var(--ease-soft);
+}
+.meet__links a:hover, .meet__links a:focus-visible {
+  color: var(--ink); border-bottom-color: var(--gold-dark); outline: none;
+}
+.meet__links .sep { color: var(--stone); margin: 0 0.9rem; }
+
+@media (max-width: 760px) {
+  .meet__photo { width: 100%; }
+}
+
+
+/* =============================================================
+   15. MEDIA & PRESS (pages/media.html)
+   Everything here is scoped to that one page. No new colors and
+   no new type roles: the headings are the usual .t-heading, the
+   small lettering is the .t-small role from the tokens, and the
+   buttons repeat the solid dark-teal button the Books page uses.
+   ============================================================= */
+
+/* The lead block keeps the reading column's top padding but hands
+   the gap below it to .reading__intro, so the images that follow
+   are not pushed down twice. */
+.press-lead { padding-bottom: 0; }
+
+/* The two press images stand a little wider than the reading
+   column, the way the About page's photograph does. */
+.press {
+  max-width: 900px;
+  margin: 0 auto var(--space-section);
+  padding: 0 clamp(1.25rem, 5vw, 2rem);
+}
+.press__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  /* Equal-height columns so the two download buttons line up along the
+     bottom, even though the cover is taller than the photograph. */
+  align-items: stretch;
+}
+
+/* Each image, its note, and its download button form one column. */
+.press-asset {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* The cover is portrait and is never cropped or stretched: it is
+   sized by width alone and keeps its own proportions. Capping the
+   column stops it towering over a phone screen. */
+.press-asset--cover { flex: 0 0 auto; width: 100%; max-width: 280px; }
+/* The photograph is landscape and likewise keeps its proportions. */
+.press-asset--photo { flex: 1 1 320px; }
+
+.press-asset__img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 12px 34px rgba(43, 39, 35, 0.20);
+}
+.press-asset__note {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  /* Holds the gap open once the button below is pushed to the foot
+     of its column and its own top margin has been spent. */
+  margin-bottom: 1.1rem;
+}
+/* Push the download button to the foot of its column, so the two
+   buttons sit on the same line as each other. */
+.press-asset .press-btn { margin-top: auto; }
+
+/* The solid button, same shape and colors as .book__buy on the
+   Books page. Written twice so it also outranks the .reading a
+   link style, which would otherwise paint the label ink-dark and
+   hang a gold hairline beneath it.
+   These labels are far longer than "Buy on Amazon", so the lettering
+   is set a little tighter and the side padding trimmed; that keeps
+   each label on one line inside its column. */
+.press-btn,
+.reading .press-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.1rem;
+  padding: 0.85rem 1.35rem;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: #164943;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 300ms var(--ease-soft),
+              transform 300ms var(--ease-soft);
+}
+.press-btn:hover,
+.press-btn:focus-visible,
+.reading .press-btn:hover,
+.reading .press-btn:focus-visible {
+  background: #0F3833;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.press-btn:focus-visible,
+.reading .press-btn:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+/* Book details: label and value in two columns, no boxes. */
+.press-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem clamp(1.25rem, 4vw, 2.25rem);
+  margin-top: 1.5rem;
+}
+.press-facts dt {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  line-height: 1.85;
+}
+.press-facts dd { margin: 0; }
+
+/* The edition identifiers. The table scrolls inside this box on a
+   narrow screen so the page itself never scrolls sideways. */
+.press-table__scroll {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* A soft shadow appears at whichever edge still has table hidden
+     beyond it, so a narrow screen shows the table can be pushed
+     sideways rather than looking cut off. The two ivory panes travel
+     with the content and cover the shadow once that edge is reached. */
+  background:
+    linear-gradient(to right, var(--ivory) 40%, rgba(246, 241, 231, 0)) left center,
+    linear-gradient(to left,  var(--ivory) 40%, rgba(246, 241, 231, 0)) right center,
+    radial-gradient(farthest-side at 0 50%,    rgba(43, 39, 35, 0.16), rgba(43, 39, 35, 0)) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(43, 39, 35, 0.16), rgba(43, 39, 35, 0)) right center;
+  background-repeat: no-repeat;
+  background-size: 44px 100%, 44px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.press-table__scroll:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+.press-table {
+  width: 100%;
+  min-width: 26rem;     /* below this the identifiers would wrap and blur */
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+}
+.press-table__caption {
+  text-align: left;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+}
+.press-table th,
+.press-table td {
+  text-align: left;
+  padding: 0.75rem 1.25rem 0.75rem 0;
+  border-bottom: 1px solid rgba(196, 162, 101, 0.45);
+  white-space: nowrap;
+}
+.press-table thead th {
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+}
+.press-table tbody th { font-weight: 400; }
+.press-table td { font-variant-numeric: tabular-nums; }
+.press-table tbody tr:last-child th,
+.press-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Reading links elsewhere on the site show keyboard focus by turning
+   gold and dropping the outline. A press kit is worked through with
+   the keyboard more than most pages, so the links here keep a real
+   focus ring as well. Scoped to this page's own classes. */
+.press-table a:focus-visible,
+.press-contact__email a:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+/* Interview topic headings: the same display italic accent the
+   Books page uses for the book's subtitle, one step under
+   .t-heading rather than a new type role. */
+.press-topic__title {
+  margin: 2.25rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--gold-dark);
+}
+.section .press-topic__title:first-of-type { margin-top: 1.5rem; }
+
+/* Media contact: the button, then the address beneath it. */
+.press-contact__action { margin-top: 0.5rem; }
+.press-contact__email { margin-top: 1.25rem; }
+
+/* The Media & Press link added beside the book information on the
+   Books page. */
+.book__press { margin-top: 0.85rem; }
+
+@media (max-width: 600px) {
+  /* Side by side no longer fits; both images go full width, and the
+     cover keeps its cap so it stays a comfortable height. */
+  .press-asset--cover { max-width: 240px; }
+  .press-btn, .reading .press-btn { width: 100%; padding-inline: 1rem; }
+  .press-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .press-facts dt { margin-top: 1.1rem; }
+  .press-facts dt:first-of-type { margin-top: 0; }
+}
