@@ -1,0 +1,11 @@
+# Recipe pages that carry the "Ask about this recipe" button, and the council each one opens (added 18 December 2026).
+# The copy job checks these after every run and fails, so its owner gets an email, if an upload removed a button.
+food/sweets-and-festive-treats/besan-ki-burfi.html cmxs26hut001mr10x2hrhqsc0
+food/sweets-and-festive-treats/chickpea-flour-french-toast.html cmxs26xh60021r10xa6m1ooeq
+food/sweets-and-festive-treats/chocolate-chip-cookies.html cmxs27e2v002gr10xir32u8fo
+food/sweets-and-festive-treats/coconut-ladoo.html cmxs25t8g0017r10xylhjs7qa
+food/sweets-and-festive-treats/eggless-pumpkin-pie.html cmxs280m0002vr10xr3dk1cj3
+food/sweets-and-festive-treats/homemade-condensed-milk.html cmxs28gwj003ar10xeexjlehh
+food/sweets-and-festive-treats/lime-pistachio-bars.html cmxs28s3e003pr10xc2vj02zm
+food/sweets-and-festive-treats/maple-sugar-pie.html cmxs296dy0044r10xf40idxah
+food/sweets-and-festive-treats/mauritian-napolitaines.html cmxhbmdh1001jo40xj794p9vf

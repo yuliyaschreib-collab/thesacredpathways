@@ -1,6 +1,30 @@
 # The Sacred Pathways — website operations
 
-## CRITICAL: incomplete fork, do not deploy to the live domain
+## Status (18 December 2026): this repository now matches the live website
+
+The live site is still uploaded to Azure from a local folder (Azure lists the source as "SwaCli", with no repository
+connected). Keep doing that: nothing about the upload has changed.
+
+So that GitHub always matches the live site, the workflow `.github/workflows/copy-live-website.yml` reads
+https://thesacredpathways.net every three hours and commits whatever changed (`.github/mirror/mirror_live_site.py`).
+It only reads the public website and never deploys. Nobody has to do anything for it to stay up to date. Files the
+copy did not create (this note, `yulia.png`, the workflows) are left alone. A copied file is removed only when the
+live site no longer has it. The first copy (430 files, 39 pages) was checked file by file against the live site.
+
+Because each upload replaces the whole site, upload from a folder that has the latest pages. When unsure, download
+this repository (Code > Download ZIP) and work from that.
+
+**Recipe chat buttons.** The nine Sweets & Festive Treats recipe pages carry an "Ask about this recipe" button
+(Symposium Page Council). It is one line just before `</body>`, listed with each page's council in
+`.github/mirror/chat-buttons.txt`:
+
+```html
+<script src="https://symposium-production.up.railway.app/embed/button.js" data-council="COUNCIL_ID" data-label="Ask about this recipe" data-color="#183820" defer></script>
+```
+
+If an upload drops it, the next copy run fails its button check and names the pages.
+
+## History: incomplete fork (resolved 18 December 2026)
 
 As of 10 November 2026, this fork has only `index.html` and `yulia.png`, while the actual public website includes `/pathways/books.html` (interactive route map), `/pathways/pilgrimages.html`, and `/pages/media.html`, among other pages. Earlier Cursor/Claude work had the full website folder, and deployment may be on another GitHub account/Azure subscription. **This fork is not yet a verified copy of the production source.** Do not add an Azure deployment token or publish this fork until the complete live source has been recovered and compared.
 
