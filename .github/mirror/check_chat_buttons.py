@@ -15,10 +15,10 @@ for line in open(LIST, encoding='utf-8'):
     line = line.strip()
     if not line or line.startswith('#'):
         continue
-    page, council = line.split()
+    page, key = line.split()
     path = os.path.join(ROOT, page)
     text = open(path, encoding='utf-8', errors='replace').read() if os.path.exists(path) else ''
-    if SCRIPT not in text or 'data-council="%s"' % council not in text:
+    if SCRIPT not in text or ('data-site="%s"' % key not in text and 'data-council="%s"' % key not in text):
         missing.append(page)
 if missing:
     print('The chat button is missing from the live site on:')

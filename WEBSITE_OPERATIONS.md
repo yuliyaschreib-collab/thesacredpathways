@@ -14,14 +14,15 @@ live site no longer has it. The first copy (430 files, 39 pages) was checked fil
 Because each upload replaces the whole site, upload from a folder that has the latest pages. When unsure, download
 this repository (Code > Download ZIP) and work from that.
 
-**Recipe chat buttons.** The nine Sweets & Festive Treats recipe pages carry an "Ask about this recipe" button
-(Symposium Page Council). It is one line just before `</body>`, listed with each page's council in
-`.github/mirror/chat-buttons.txt`:
+**Recipe chat buttons.** Every recipe page under `food/` carries an "Ask about this recipe" button (Symposium Page
+Council). It is the same line on every page, just before `</body>`; Symposium works out which recipe's council to open
+from the page's address. The pages are listed in `.github/mirror/chat-buttons.txt`:
 
 ```html
-<script src="https://symposium-production.up.railway.app/embed/button.js" data-council="COUNCIL_ID" data-label="Ask about this recipe" data-color="#183820" defer></script>
+<script src="https://symposium-production.up.railway.app/embed/button.js" data-site="sacred-pathways" data-label="Ask about this recipe" data-color="#183820" defer></script>
 ```
 
+A new recipe page can take the same line; its button appears once Symposium has made a council for it (ask Jaren).
 If an upload drops it, the next copy run fails its button check and names the pages.
 
 ## History: incomplete fork (resolved 18 December 2026)
