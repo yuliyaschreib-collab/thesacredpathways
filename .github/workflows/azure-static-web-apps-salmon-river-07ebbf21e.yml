@@ -1,29 +1,128 @@
-# Read-only setup check on the installation branch. No upload and no credential values are logged.
-name: Verify Azure setup
+# Only a manual run can upload. Updating this workflow checks access without publishing.
+name: Publish The Sacred Pathways
+
 on:
   push:
-    branches: [maintenance/azure-publishing]
+    branches: [main]
     paths:
       - '.github/workflows/azure-static-web-apps-salmon-river-07ebbf21e.yml'
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: 'Where should the approved main version go?'
+        type: choice
+        required: true
+        default: 'Check connection'
+        options:
+          - 'Check connection'
+          - 'Preview'
+          - 'Production'
+      confirm_production:
+        description: 'I approve replacing the public website with this version of main.'
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: production-website
+  cancel-in-progress: false
+
 jobs:
-  verify:
-    if: github.repository == 'yuliyaschreib-collab/thesacredpathways' && github.actor == 'yuliyaschreib-collab'
+  publish:
+    name: Verify site and Azure access
+    if: >-
+      github.repository_id == '1199998997' && github.ref == 'refs/heads/main' &&
+      github.actor_id == '272020294' && github.triggering_actor == 'yuliyaschreib-collab'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CORE_OUTPUT: none
+      AZURE_CORE_ONLY_SHOW_ERRORS: 'true'
+      TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.destination || 'Check connection' }}
     steps:
-      - name: Check whether a deployment credential is configured
+      - name: Confirm the destination
         env:
-          CONFIGURED: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SALMON_RIVER_07EBBF21E != '' }}
+          CONFIRMED: ${{ inputs.confirm_production }}
         run: |
-          if [ "$CONFIGURED" = 'true' ]; then
-            echo 'Deployment credential present'
-          else
-            echo 'Deployment credential absent'
-          fi
-      - uses: actions/checkout@v4
+          case "$TARGET" in
+            'Check connection'|'Preview') ;;
+            'Production') test "$CONFIRMED" = true || { echo 'Public release requires the approval checkbox.'; exit 1; } ;;
+            *) exit 1 ;;
+          esac
+          echo "Selected destination is $TARGET for $GITHUB_SHA."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: python3 -B .github/mirror/prepare_site.py . --output public-site
-      - run: python3 -B .github/mirror/verify_online.py public-site preview
+      - name: Check and prepare only the public website
+        run: |
+          python3 -B -m unittest discover -s .github/mirror
+          python3 -B .github/mirror/prepare_site.py . --output public-site
+      - name: Sign in to Azure using this repository's main branch
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
+        with:
+          # Public application identifiers. No password or deployment key is stored here.
+          client-id: '34ff8fb7-9b35-450e-ba23-8f98e2305707'
+          tenant-id: '150ffb29-58b1-4bf0-9467-13460e916763'
+          subscription-id: '6e057eb9-5a68-43d3-a168-f7d205100f6c'
+      - name: Verify the Azure target and publishing permission
+        id: azure
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=(--name thesacredpathways --resource-group thesacredpathways.net)
+          az staticwebapp show "${app[@]}" --output json | python3 -c '
+          import json, sys
+          site = json.load(sys.stdin)
+          if site["defaultHostname"] != "salmon-river-07ebbf21e.6.azurestaticapps.net" or "thesacredpathways.net" not in site["customDomains"]:
+              sys.exit("Azure target mismatch. Upload cancelled.")
+          print("Azure target verified.")'
+          token="$(az staticwebapp secrets list "${app[@]}" --query properties.apiKey --output tsv)"
+          test -n "$token" && test "$token" != null || { echo 'Missing deployment permission.'; exit 1; }
+          echo "::add-mask::$token"
+          echo 'Deployment permission verified.'
+          if [ "$TARGET" != 'Check connection' ]; then
+            current="$(git ls-remote origin refs/heads/main | cut -f1)"
+            test "$current" = "$GITHUB_SHA" || { echo 'Main changed. Review the latest version first.'; exit 1; }
+            printf 'key=%s\n' "$token" >> "$GITHUB_OUTPUT"
+          fi
+          unset token
+      - name: Upload to the preview only
+        if: env.TARGET == 'Preview'
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.azure.outputs.key }}
+          action: upload
+          deployment_environment: preview
+          app_location: public-site
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+      - name: Publish the explicitly approved public site
+        if: github.event_name == 'workflow_dispatch' && env.TARGET == 'Production' && inputs.confirm_production == true
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.azure.outputs.key }}
+          action: upload
+          production_branch: main
+          app_location: public-site
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+      - name: Compare the uploaded files with the release
+        if: env.TARGET == 'Production' || env.TARGET == 'Preview'
+        run: python3 -B .github/mirror/verify_online.py public-site "${TARGET,,}"
+      - name: Record the result
+        run: |
+          echo "### $TARGET succeeded" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source revision $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          case "$TARGET" in
+            'Preview') echo 'Verified [the preview](https://salmon-river-07ebbf21e-preview.westus2.6.azurestaticapps.net/).' ;;
+            'Production') echo 'Verified [the public site](https://thesacredpathways.net/).' ;;
+            *) echo 'Azure sign-in and deployment permission verified. No upload was made.' ;;
+          esac >> "$GITHUB_STEP_SUMMARY"
