@@ -1,39 +1,29 @@
-# Manual publishing only. Verify the Azure target and obtain approval for the exact revision first.
-name: Azure Static Web Apps CI/CD
-
+# Read-only setup check on the installation branch. No upload and no credential values are logged.
+name: Verify Azure setup
 on:
-  workflow_dispatch:
-    inputs:
-      confirm_full_source_reconciled:
-        description: "Confirm that this repository has been reconciled with the complete live thesacredpathways.net source before replacing the website."
-        required: true
-        type: boolean
-        default: false
-
+  push:
+    branches: [maintenance/azure-publishing]
+    paths:
+      - '.github/workflows/azure-static-web-apps-salmon-river-07ebbf21e.yml'
 permissions:
   contents: read
-
-concurrency:
-  group: production-website
-  cancel-in-progress: false
-
 jobs:
-  build_and_deploy_job:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_full_source_reconciled == true
+  verify:
+    if: github.repository == 'yuliyaschreib-collab/thesacredpathways' && github.actor == 'yuliyaschreib-collab'
     runs-on: ubuntu-latest
-    name: Manual approved Azure deployment
+    timeout-minutes: 12
     steps:
+      - name: Check whether a deployment credential is configured
+        env:
+          CONFIGURED: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SALMON_RIVER_07EBBF21E != '' }}
+        run: |
+          if [ "$CONFIGURED" = 'true' ]; then
+            echo 'Deployment credential present'
+          else
+            echo 'Deployment credential absent'
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Prepare only validated public files
-        run: python3 -B .github/mirror/prepare_site.py . --output public-site
-      - name: Build And Deploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SALMON_RIVER_07EBBF21E }}
-          action: "upload"
-          app_location: "public-site"
-          api_location: ""
-          output_location: ""
-          skip_app_build: true
+      - run: python3 -B .github/mirror/prepare_site.py . --output public-site
+      - run: python3 -B .github/mirror/verify_online.py public-site preview
