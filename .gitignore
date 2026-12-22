@@ -1,0 +1,9 @@
+# Generated public release and local tool state
+/public-site/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.azure/
+*.pem
+*.key

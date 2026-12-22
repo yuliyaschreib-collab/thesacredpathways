@@ -1,0 +1,32 @@
+name: Check website
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Verify public site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline backup tests
+        run: python3 -B -m unittest discover -s .github/mirror
+      - name: Check pages, previews, links, photos, sitemap and chat buttons
+        run: python3 -B .github/mirror/prepare_site.py . --output public-site
+      - name: Save an approved-source preview on manual runs only
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site
+          path: public-site/
+          retention-days: 3
+          if-no-files-found: error
