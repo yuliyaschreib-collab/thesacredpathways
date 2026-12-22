@@ -1,6 +1,4 @@
-# Deployment intentionally paused: the contents of this fork do NOT match the complete live website.
-# Confirm the authoritative source and Azure resource before allowing any new deployment.
-# Manual deployment requires an explicit approval toggle; normal commits do not publish.
+# Manual publishing only. Verify the Azure target and obtain approval for the exact revision first.
 name: Azure Static Web Apps CI/CD
 
 on:
@@ -12,19 +10,30 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
+concurrency:
+  group: production-website
+  cancel-in-progress: false
+
 jobs:
   build_and_deploy_job:
-    if: ${{ inputs.confirm_full_source_reconciled == true }}
+    if: github.ref == 'refs/heads/main' && inputs.confirm_full_source_reconciled == true
     runs-on: ubuntu-latest
     name: Manual approved Azure deployment
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare only validated public files
+        run: python3 -B .github/mirror/prepare_site.py . --output public-site
       - name: Build And Deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SALMON_RIVER_07EBBF21E }}
           action: "upload"
-          app_location: "/"
+          app_location: "public-site"
           api_location: ""
           output_location: ""
           skip_app_build: true

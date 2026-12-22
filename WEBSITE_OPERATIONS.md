@@ -1,20 +1,44 @@
-# The Sacred Pathways — website operations
+# The Sacred Pathways website
 
-## Status (18 December 2026): this repository now matches the live website
+[Approved source](https://github.com/yuliyaschreib-collab/thesacredpathways/tree/main) · [Live backup](https://github.com/yuliyaschreib-collab/thesacredpathways/tree/live-backup) · [Website checks](https://github.com/yuliyaschreib-collab/thesacredpathways/actions/workflows/check-site.yml) · [Backup runs](https://github.com/yuliyaschreib-collab/thesacredpathways/actions/workflows/copy-live-website.yml)
 
-The live site is still uploaded to Azure from a local folder (Azure lists the source as "SwaCli", with no repository
-connected). Keep doing that: nothing about the upload has changed.
+Use this repository for all shared edits. The public website is hosted by Azure Static Web Apps. Merging into `main` does not update the public website.
 
-So that GitHub always matches the live site, the workflow `.github/workflows/copy-live-website.yml` reads
-https://thesacredpathways.net every three hours and commits whatever changed (`.github/mirror/mirror_live_site.py`).
-It only reads the public website and never deploys. Nobody has to do anything for it to stay up to date. Files the
-copy did not create (this note, `yulia.png`, the workflows) are left alone. A copied file is removed only when the
-live site no longer has it. The first copy (430 files, 39 pages) was checked file by file against the live site.
+## Prepare a change
 
-Because each upload replaces the whole site, upload from a folder that has the latest pages. When unsure, download
-this repository (Code > Download ZIP) and work from that.
+1. Read [AGENTS.md](AGENTS.md). Start a fresh task branch from current `main`. When opening a pull request, confirm that its base is **yuliyaschreib-collab/thesacredpathways** on **main**. GitHub may offer the upstream repository instead.
+2. Compare the affected files with the latest successful `live-backup` snapshot and other open changes. Bring any newer live edits into a separate reviewed change. Keep editorial drafts and access credentials private.
+3. Edit only the files for this task. Add new public files to [manifest.txt](.github/mirror/manifest.txt), one relative path per line. Update [sitemap.xml](sitemap.xml) for new public pages. For a new map stop, update the stop's slug and photo count in [journey.json](assets/data/journey.json) and include the numbered WebP files in the same change.
+4. Open a pull request. Check the rendered result on a phone and desktop for visual changes. Review the file differences and the **Verify public site** result before merging. A failed check should be fixed before publication.
 
-**Recipe chat buttons.** Every recipe page under `food/` carries an "Ask about this recipe" button (Symposium Page
+## Review and package
+
+The **Check website** workflow runs on pull requests to `main` and pushes to `main`. A manual run on `main` also provides a downloadable public-site artifact for three days. To build locally with Python 3.10 or newer, use a clean checkout and a new output directory.
+
+```sh
+python -B -m unittest discover -s .github/mirror
+python -B .github/mirror/prepare_site.py . --output public-site
+python -m http.server 8000 --bind 127.0.0.1 --directory public-site
+```
+
+The checker validates public file paths, page metadata, local file links, sitemap destinations, gallery files and listed recipe buttons. Only manifest files go into the release. Repository instructions, scripts, credentials and Git history stay outside. Review the result at http://127.0.0.1:8000/.
+
+## Publish once
+
+- Designate one publisher for the release. Confirm Yuliya's approval of the exact changes. Compare the latest live snapshot with the planned release, especially if anyone has uploaded directly since the last review. A full Azure upload replaces the existing site.
+- Use the current verified Azure upload process with only the prepared `public-site` directory. Never upload a working repository, stale folder or single-page branch. Desktop Commander can operate the local tools when needed.
+- The Azure GitHub workflow is manual only and requires an explicit confirmation on `main`. Its production target and credential must be verified before first use. Keep automatic deployments off. Use one publishing route per release.
+- Check the changed URLs, gallery and buttons on https://thesacredpathways.net/. Run **Copy the live website into GitHub** from `main` or check its next scheduled run. Compare the new snapshot with the release. For rollback, prepare the last known good commit in a clean folder and review the complete release with Yuliya before publishing.
+
+## Automatic backup
+
+GitHub Actions is scheduled for minute 17 every three hours UTC. It can also be run manually from `main`. The job reads the live public website and writes to `live-backup` only. It never deploys. It checks each numbered gallery file against the map data, reuses unchanged files when the local checksum and HTTP validator agree, and checks recipe buttons before committing. A failed run leaves the previous snapshot intact. Review the failing step in **Backup runs**, resolve the cause and retry.
+
+The backup covers public files discovered from the website and map. It does not contain private files, unlinked source material, Azure configuration or credentials. A backup can differ from approved work awaiting publication. Restore only reviewed files from a known good snapshot through a new branch.
+
+## Recipe chat buttons
+
+Every recipe page under `food/` carries an "Ask about this recipe" button (Symposium Page
 Council). It is the same line on every page, just before `</body>`; Symposium works out which recipe's council to open
 from the page's address. The pages are listed in `.github/mirror/chat-buttons.txt`:
 
@@ -23,40 +47,7 @@ from the page's address. The pages are listed in `.github/mirror/chat-buttons.tx
 ```
 
 A new recipe page can take the same line; its button appears once Symposium has made a council for it (ask Jaren).
-If an upload drops it, the next copy run fails its button check and names the pages.
-
-## History: incomplete fork (resolved 18 December 2026)
-
-As of 10 November 2026, this fork has only `index.html` and `yulia.png`, while the actual public website includes `/pathways/books.html` (interactive route map), `/pathways/pilgrimages.html`, and `/pages/media.html`, among other pages. Earlier Cursor/Claude work had the full website folder, and deployment may be on another GitHub account/Azure subscription. **This fork is not yet a verified copy of the production source.** Do not add an Azure deployment token or publish this fork until the complete live source has been recovered and compared.
-
-In response, the Azure deployment workflow in this repository has been paused for normal pushes/PRs. It is now manual-only with an explicit confirmation gate. The latest attempted deployment before pausing failed for a missing token. The live website was not changed by that failure.
-
-## Source of truth
-
-- **Live website:** https://thesacredpathways.net/
-- **GitHub repository:** https://github.com/yuliyaschreib-collab/thesacredpathways
-- **Default/production branch:** `main`
-- **Visibility:** public (never commit passwords, secrets, private drafts, archive records, or personal documents)
-- **Website code:** `index.html`
-- **Existing image:** `yulia.png`
-- **Important:** the above files are insufficient to reproduce the live site. Do not treat this fork as authoritative until full source restoration.
-- **Configured deployment:** GitHub Actions workflow `.github/workflows/azure-static-web-apps-salmon-river-07ebbf21e.yml` targets an Azure Static Web App, but automatic deployments are intentionally paused. The Azure target and credentials are not currently verified.
-
-## Working in ChatGPT
-
-The owner can request website edits in the ChatGPT conversation with a connected GitHub app. A maintainer should:
-
-1. Inspect current `main` code before editing. Do not rely on old Cursor/local copies.
-2. Make scoped changes directly via the connected GitHub repository, using a branch/PR for major redesigns or a carefully reviewed commit for small safe changes.
-3. Check that GitHub Actions deployment succeeds; review logs and fix failed builds.
-4. Verify mobile and desktop layouts and public navigation. Preserve SEO metadata and existing working links.
-5. Explain clearly which changes were actually deployed and which still require Azure Portal or DNS-provider access.
-
-## Publishing connection: GitHub Actions enabled, deployment verification pending
-
-On 10 November 2026, the owner enabled Actions on this forked repository in the GitHub Actions tab. A controlled documentation-only commit was used to test the workflow. **Check the actual run result and Azure publication before declaring the deployment verified.**
-
-Owner/admin action to inspect if it remains at zero: open `https://github.com/yuliyaschreib-collab/thesacredpathways/settings/actions` and verify that GitHub Actions are enabled for the repository. Then check `https://github.com/yuliyaschreib-collab/thesacredpathways/actions` for runs. If the settings allow Actions but no runs appear, investigate account/organisation restrictions and whether the linked Azure Static Web App deployment secret is configured. Do not paste tokens into chat or source files.
+Add the page to the button list when it is ready. Both the release check and the backup flag missing buttons.
 
 ## Domain and DNS
 
