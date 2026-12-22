@@ -42,7 +42,6 @@ jobs:
       contents: read
       id-token: write
     env:
-      AZURE_CORE_OUTPUT: none
       AZURE_CORE_ONLY_SHOW_ERRORS: 'true'
       TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.destination || 'Check connection' }}
     steps:
@@ -56,7 +55,7 @@ jobs:
             *) exit 1 ;;
           esac
           echo "Selected destination is $TARGET for $GITHUB_SHA."
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Check and prepare only the public website
@@ -64,7 +63,7 @@ jobs:
           python3 -B -m unittest discover -s .github/mirror
           python3 -B .github/mirror/prepare_site.py . --output public-site
       - name: Sign in to Azure using this repository's main branch
-        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           # Public application identifiers. No password or deployment key is stored here.
           client-id: '34ff8fb7-9b35-450e-ba23-8f98e2305707'
@@ -72,6 +71,8 @@ jobs:
           subscription-id: '6e057eb9-5a68-43d3-a168-f7d205100f6c'
       - name: Verify the Azure target and publishing permission
         id: azure
+        env:
+          AZURE_CORE_OUTPUT: none
         shell: bash
         run: |
           set -euo pipefail
