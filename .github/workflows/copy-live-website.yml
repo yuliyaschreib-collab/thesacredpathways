@@ -1,12 +1,15 @@
-# Keeps this repository in step with the live website. The site is uploaded to Azure from a local folder, so every
-# three hours this job reads https://thesacredpathways.net and commits whatever changed. It never deploys anything:
-# nobody has to do anything for GitHub to stay up to date.
+# Read Azure into live-backup only. A concurrent push is allowed to fail, never forced.
 name: Copy the live website into GitHub
 
 on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/mirror/**'
+      - '.github/workflows/copy-live-website.yml'
 
 permissions:
   contents: write
@@ -17,25 +20,32 @@ concurrency:
 
 jobs:
   copy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
-
-      - name: Copy the live website
-        run: python3 .github/mirror/mirror_live_site.py .
-
-      - name: Commit what changed
+      - name: Test the backup tools
+        run: python3 -m unittest discover -s .github/mirror
+      - name: Load the previous live snapshot separately
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin refs/heads/live-backup
+          git worktree add --detach "$RUNNER_TEMP/snapshot" FETCH_HEAD
+      - name: Copy the live website and verify the gallery
+        run: python3 .github/mirror/mirror_live_site.py "$RUNNER_TEMP/snapshot"
+      - name: Check recipe chat buttons before saving
+        run: python3 .github/mirror/check_chat_buttons.py "$RUNNER_TEMP/snapshot"
+      - name: Save only to live-backup
+        run: |
+          cd "$RUNNER_TEMP/snapshot"
           git add -A
           if git diff --cached --quiet; then
             echo "The live website has not changed."
             exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Copy the live website ($(date -u '+%Y-%m-%d %H:%M') UTC)"
-          git push
-
-      - name: Check the recipe chat buttons
-        run: python3 .github/mirror/check_chat_buttons.py .
+          git push origin HEAD:refs/heads/live-backup

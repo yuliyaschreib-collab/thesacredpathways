@@ -8,7 +8,7 @@ scheduled run shows as failed and GitHub emails whoever looks after this job. It
 import os, sys
 
 ROOT = sys.argv[1]
-LIST = os.path.join(ROOT, '.github', 'mirror', 'chat-buttons.txt')
+LIST = os.path.join(os.path.dirname(__file__), 'chat-buttons.txt')
 SCRIPT = 'symposium-production.up.railway.app/embed/button.js'
 missing = []
 for line in open(LIST, encoding='utf-8'):
