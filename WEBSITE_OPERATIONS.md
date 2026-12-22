@@ -23,12 +23,17 @@ python -m http.server 8000 --bind 127.0.0.1 --directory public-site
 
 The checker validates public file paths, page metadata, local file links, sitemap destinations, gallery files and listed recipe buttons. Only manifest files go into the release. Repository instructions, scripts, credentials and Git history stay outside. Review the result at http://127.0.0.1:8000/.
 
-## Publish once
+## Publish from GitHub
 
-- Designate one publisher for the release. Confirm Yuliya's approval of the exact changes. Compare the latest live snapshot with the planned release, especially if anyone has uploaded directly since the last review. A full Azure upload replaces the existing site.
-- Use the current verified Azure upload process with only the prepared `public-site` directory. Never upload a working repository, stale folder or single-page branch. Desktop Commander can operate the local tools when needed.
-- The Azure GitHub workflow is manual only and requires an explicit confirmation on `main`. Its production target and credential must be verified before first use. Keep automatic deployments off. Use one publishing route per release.
-- Check the changed URLs, gallery and buttons on https://thesacredpathways.net/. Run **Copy the live website into GitHub** from `main` or check its next scheduled run. Compare the new snapshot with the release. For rollback, prepare the last known good commit in a clean folder and review the complete release with Yuliya before publishing.
+The repository owner publishes [through GitHub Actions](https://github.com/yuliyaschreib-collab/thesacredpathways/actions/workflows/azure-static-web-apps-salmon-river-07ebbf21e.yml) from the current `main`. Normal edits and merges leave the public site unchanged. Changes to the publishing workflow itself run only a connection check.
+
+1. Review the exact revision, the website check and the latest [backup report](https://github.com/yuliyaschreib-collab/thesacredpathways/actions/workflows/copy-live-website.yml). Resolve unexpected differences first. Azure replaces the whole selected site.
+2. Select **Run workflow** on **main**. **Check connection** verifies sign-in, the domain and the deployment permission without uploading anything.
+3. Choose **Preview** to replace the [preview copy](https://salmon-river-07ebbf21e-preview.westus2.6.azurestaticapps.net/) only. Review changed pages on a phone and desktop. Preview URLs are public.
+4. When Yuliya approves the current revision, run **Production** and tick the approval box. If main changed since review, check the new changes first. The workflow uploads the checked public folder and compares every uploaded file with its source.
+5. Check the public URLs, buttons and gallery. Check the next automatic backup or run it manually. If an upload completed but verification failed, inspect the destination before retrying. For rollback, revert the affected changes through a reviewed pull request and publish the corrected main revision.
+
+GitHub signs in through a Microsoft Entra identity for this repository's main branch. Its custom role is scoped to this static web app. The token is fetched inside the run and masked. Never copy it into chat, commits or logs. The owner check governs this workflow. Treat write access to the workflow and main as privileged. Neither the deployment nor the scheduled backup needs a local computer.
 
 ## Automatic backup
 
@@ -62,4 +67,4 @@ Gurudev's Archive is a separate private Azure Static Web App, maintained from th
 
 ## Cost/security
 
-Avoid new paid Azure resources or upgrades without the owner's explicit approval. Never put deployment tokens or credentials in source files. Existing Azure SWA deployments use GitHub-managed secrets.
+Avoid new paid Azure resources or upgrades without the owner's explicit approval. Never put deployment tokens or credentials in source files. This website uses federated sign-in. Keep all other apps and their credentials separate.
