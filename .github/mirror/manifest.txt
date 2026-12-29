@@ -14,6 +14,7 @@ assets/css/home-design.css
 assets/css/jewel.css
 assets/css/pathway-story.css
 assets/css/pilgrimages.css
+assets/css/seva.css
 assets/css/site-header.css
 assets/css/style.css
 assets/data/art.json
