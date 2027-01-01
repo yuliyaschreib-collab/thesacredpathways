@@ -1223,5 +1223,6 @@ pathways/music.html
 pathways/pilgrimages.html
 pathways/psychology.html
 pathways/seva.html
+pathways/shrimad-bhagavatam.html
 pathways/spirituality.html
 sitemap.xml
