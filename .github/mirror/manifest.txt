@@ -14,6 +14,7 @@ assets/css/home-design.css
 assets/css/jewel.css
 assets/css/pathway-story.css
 assets/css/pilgrimages.css
+assets/css/recipe-library.css
 assets/css/seva.css
 assets/css/site-header.css
 assets/css/style.css
@@ -1173,6 +1174,8 @@ assets/js/lotus-rendered.js
 assets/js/lotus3d-eight.js
 assets/js/main.js
 assets/js/pathway-story.js
+assets/js/recipe-library-data.js
+assets/js/recipe-library.js
 assets/js/site-header.js
 assets/models/lotus-eight.glb
 background.png
@@ -1222,6 +1225,7 @@ pathways/food.html
 pathways/music.html
 pathways/pilgrimages.html
 pathways/psychology.html
+pathways/recipe-library.html
 pathways/seva.html
 pathways/shrimad-bhagavatam.html
 pathways/spirituality.html
